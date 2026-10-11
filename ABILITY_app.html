@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABILITY · Passation des échelles · IPCRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744;--teal:#1a8c7a;--teal-light:#e8f5f3;--teal-mid:#b3dfd8;
+  --gold:#c8923a;--gold-light:#fdf3e3;--text:#1e1e1e;--muted:#6b7280;
+  --border:#e2e5e0;--bg:#fafaf8;--white:#ffffff;--red:#7b3f3f;--red-light:#fdf0f0;
+  --sans:'DM Sans',sans-serif;--serif:'Libre Baskerville',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:15px;line-height:1.6;}
+
+/* NAV */
+nav{background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:200;}
+.nav-brand{color:#fff;font-family:var(--serif);font-size:.95rem;text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-logo{width:30px;height:30px;border-radius:6px;background:var(--teal);display:flex;align-items:center;justify-content:center;}
+.nav-logo svg{width:16px;height:16px;}
+.nav-sub{color:rgba(255,255,255,.4);font-size:.72rem;font-family:var(--sans);font-weight:300;}
+
+/* HERO */
+.hero{background:var(--navy);padding:1.8rem 1.5rem 1.6rem;border-bottom:3px solid var(--teal);}
+.hero-inner{max-width:820px;margin:0 auto;}
+.hero-badge{display:inline-block;background:rgba(26,140,122,.18);color:#7dd4c8;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:.6rem;}
+.hero h1{font-family:var(--serif);color:#fff;font-size:clamp(1.1rem,3vw,1.6rem);margin-bottom:.25rem;line-height:1.3;}
+.hero h1 em{color:#7dd4c8;font-style:italic;}
+.hero-sub{color:rgba(255,255,255,.5);font-size:.78rem;font-weight:300;}
+
+/* IDENTIFICATION */
+.id-block{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 1.5rem;}
+.id-inner{max-width:820px;margin:0 auto;}
+.id-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;align-items:end;}
+.f label{display:block;font-size:.72rem;font-weight:600;color:var(--navy);margin-bottom:.2rem;letter-spacing:.02em;}
+.f input,.f select{width:100%;border:1px solid var(--border);border-radius:6px;padding:.42rem .7rem;font-family:var(--sans);font-size:.82rem;background:var(--bg);}
+.f input:focus,.f select:focus{outline:none;border-color:var(--teal);background:var(--white);}
+.id-note{font-size:.72rem;color:var(--muted);margin-top:.6rem;}
+
+/* CONTENU PRINCIPAL */
+.ct{max-width:820px;margin:0 auto;padding:1.2rem 1.5rem 4rem;}
+
+/* SÉPARATEUR D'ÉCHELLE */
+.echelle-sep{display:flex;align-items:center;gap:1rem;margin:2rem 0 1.5rem;}
+.echelle-sep-line{flex:1;height:1px;background:var(--border);}
+.echelle-sep-label{background:var(--navy);color:#7dd4c8;font-family:var(--serif);font-size:.88rem;padding:.35rem 1rem;border-radius:20px;white-space:nowrap;}
+
+/* CONSIGNE */
+.consigne{background:var(--teal-light);border-left:3px solid var(--teal);padding:.75rem 1rem;font-size:.82rem;border-radius:0 6px 6px 0;margin-bottom:1.2rem;line-height:1.6;}
+.consigne strong{color:var(--teal);}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(26,39,68,.05);margin-bottom:1rem;}
+.card-h{background:var(--navy);padding:.6rem 1.1rem;display:flex;align-items:center;justify-content:space-between;}
+.card-h h2{font-family:var(--serif);color:#fff;font-size:.9rem;font-weight:400;}
+.card-h .card-meta{font-size:.7rem;color:rgba(255,255,255,.45);}
+
+/* ITEMS — AAQ & PANAS */
+.scale-head{display:flex;justify-content:space-between;padding:.4rem 1rem .4rem calc(28px + 1rem + .8rem);font-size:.65rem;color:var(--muted);background:#f8f9fc;border-bottom:1px solid var(--border);}
+.item-row{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:.75rem;padding:.5rem 1rem;border-bottom:1px solid var(--border);}
+.item-row:last-child{border-bottom:none;}
+.item-row:hover{background:#fafbff;}
+.item-num{font-size:.64rem;color:var(--muted);font-weight:700;text-align:center;}
+.item-label{font-size:.83rem;line-height:1.45;}
+.item-label.pos{color:#085041;}
+.item-label.neg{color:var(--red);}
+.item-btns{display:flex;gap:2px;}
+.sb{width:26px;height:26px;border-radius:4px;border:1.5px solid var(--border);font-size:.76rem;font-weight:600;cursor:pointer;background:var(--white);color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .12s;flex-shrink:0;}
+.sb:hover{border-color:var(--teal);color:var(--teal);}
+.sb.act-pos{background:var(--teal);border-color:var(--teal);color:#fff;}
+.sb.act-neg{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* ITEMS — SDI-AR */
+.sdi-item{padding:.7rem 1rem;border-bottom:1px solid var(--border);}
+.sdi-item:last-child{border-bottom:none;}
+.sdi-item:hover{background:#fafbff;}
+.sdi-q{font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:.2rem;}
+.sdi-label{font-size:.85rem;margin-bottom:.55rem;line-height:1.4;}
+.sdi-scale{display:flex;align-items:center;gap:.6rem;}
+.sdi-edge{font-size:.67rem;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.sdi-slider{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:linear-gradient(to right,var(--border) 0%,var(--teal) 50%,var(--border) 100%);cursor:pointer;outline:none;}
+.sdi-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer;}
+.sdi-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer;}
+
+/* RÉSULTATS */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.7rem;}
+.res-card{border-radius:7px;padding:.75rem 1rem;}
+.res-card.pos{background:var(--teal-light);border:1px solid var(--teal-mid);}
+.res-card.neg{background:var(--red-light);border:1px solid #f0c0c0;}
+.res-card.global{background:var(--navy);border:none;grid-column:1/-1;}
+.res-card.neutral{background:var(--gold-light);border:1px solid #e8c87a;}
+.res-label{font-size:.7rem;color:var(--muted);margin-bottom:.15rem;}
+.res-card.global .res-label{color:rgba(255,255,255,.55);}
+.res-val{font-size:1.45rem;font-weight:700;}
+.res-card.pos .res-val{color:var(--teal);}
+.res-card.neg .res-val{color:var(--red);}
+.res-card.global .res-val{color:#7dd4c8;}
+.res-card.neutral .res-val{color:var(--gold);}
+.res-sub{font-size:.7rem;color:var(--muted);margin-top:.12rem;}
+.res-card.global .res-sub{color:rgba(255,255,255,.4);}
+.profil-card{border:1px solid var(--gold);background:var(--gold-light);border-radius:7px;padding:.75rem 1rem;margin-bottom:.7rem;}
+.profil-label{font-size:.68rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem;}
+.profil-val{font-size:1rem;font-weight:600;color:var(--navy);}
+.profil-desc{font-size:.77rem;color:var(--muted);margin-top:.3rem;line-height:1.45;}
+
+/* SDI composantes mini-table */
+.comp-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-bottom:.7rem;}
+.comp-table th{background:var(--navy);color:#7dd4c8;padding:.4rem .7rem;text-align:left;font-weight:500;}
+.comp-table td{padding:.38rem .7rem;border-bottom:1px solid var(--border);}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:nth-child(even) td{background:#f8f9fc;}
+.bar-wrap{background:var(--border);border-radius:3px;height:7px;min-width:60px;}
+.bar-fill{height:7px;border-radius:3px;background:var(--teal);}
+
+/* BOUTONS */
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 20px;border-radius:6px;font-family:var(--sans);font-size:.82rem;font-weight:500;cursor:pointer;border:none;transition:opacity .15s;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover:not(:disabled){opacity:.88;}
+.btn-ghost{background:var(--white);color:var(--muted);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--bg);}
+
+/* BOUTON FINAL D'ENREGISTREMENT */
+.btn-final-row{background:var(--teal-light);border:1px solid var(--teal-mid);border-radius:10px;padding:1.4rem 1.5rem;margin-top:2rem;text-align:center;}
+.btn-final-row p{font-size:.82rem;color:var(--muted);margin-bottom:.9rem;}
+.btn-big{padding:13px 36px;font-size:1rem;font-weight:600;border-radius:8px;background:var(--teal);color:#fff;border:none;cursor:pointer;font-family:var(--serif);transition:opacity .15s;}
+.btn-big:hover:not(:disabled){opacity:.88;}
+.btn-big:disabled{opacity:.5;cursor:not-allowed;}
+
+/* PROGRESSION */
+.progress-bar{height:4px;background:var(--border);margin-bottom:.6rem;border-radius:2px;}
+.progress-fill{height:4px;background:var(--teal);border-radius:2px;transition:width .3s;}
+.progress-label{font-size:.7rem;color:var(--muted);margin-bottom:.8rem;}
+
+/* NOTES */
+.note{font-size:.73rem;color:var(--muted);font-style:italic;margin-top:.5rem;line-height:1.4;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.4);font-size:.72rem;padding:1rem 1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+footer a{color:#7dd4c8;text-decoration:none;}
+
+@media(max-width:540px){
+  .id-grid{grid-template-columns:1fr 1fr;}
+  .res-grid{grid-template-columns:1fr;}
+  .res-card.global{grid-column:1;}
+  .item-row{grid-template-columns:20px 1fr auto;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://institutipcra.github.io/IPCRA-site/" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" fill="#fff"/><rect x="10" y="2" width="6" height="6" rx="1.5" fill="rgba(255,255,255,.5)"/><rect x="2" y="10" width="6" height="6" rx="1.5" fill="rgba(255,255,255,.5)"/><rect x="10" y="10" width="6" height="6" rx="1.5" fill="#fff"/></svg>
+    </div>
+    ABILITY
+    <span class="nav-sub">Protocole IPCRA</span>
+  </a>
+  <span style="color:rgba(255,255,255,.4);font-size:.72rem;">Association Lamourous · SAVS Cahors</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Auto-évaluation · Protocole ABILITY</div>
+    <h1>AAQ-II · PANAS · <em>SDI-AR</em></h1>
+    <p class="hero-sub">Passation des trois échelles · IPCRA / Association Lamourous — SAVS Cahors</p>
+  </div>
+</div>
+
+<!-- IDENTIFICATION COMMUNE -->
+<div class="id-block">
+  <div class="id-inner">
+    <div class="id-grid">
+      <div class="f"><label>Code participant *</label><input type="text" id="id-code" placeholder="ex. PART-001"></div>
+      <div class="f"><label>Date *</label><input type="date" id="id-date"></div>
+      <div class="f"><label>Structure / SAVS</label><input type="text" id="id-structure" placeholder="ex. SAVS Cahors"></div>
+      <div class="f"><label>Référent</label><input type="text" id="id-referent" placeholder="Prénom NOM"></div>
+      <div class="f"><label>Temps de mesure</label>
+        <select id="id-temps">
+          <option value="">— Sélectionner —</option>
+          <option value="T0">T0 — Baseline</option>
+          <option value="T1">T1 — Bilan intermédiaire</option>
+          <option value="T2">T2 — Bilan final</option>
+          <option value="T3">T3 — Suivi différé</option>
+        </select>
+      </div>
+      <div class="f"><label>Groupe</label>
+        <select id="id-groupe">
+          <option value="">— Sélectionner —</option>
+          <option value="EXP">Expérimental</option>
+          <option value="CTL">Contrôle</option>
+        </select>
+      </div>
+    </div>
+    <p class="id-note">Renseignez ces informations une seule fois avant de commencer les trois échelles.</p>
+    <div style="margin-top:.9rem;background:var(--teal-light);border:1px solid var(--teal-mid);border-radius:7px;padding:.75rem 1rem;">
+      <label style="display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;font-size:.82rem;line-height:1.5;">
+        <input type="checkbox" id="consent-check" style="margin-top:3px;flex-shrink:0;accent-color:var(--teal);">
+        <span>
+          <strong style="color:var(--navy);">Consentement éclairé</strong> — La personne a été informée des objectifs de l'étude ABILITY, de son droit de refuser ou d'interrompre sa participation à tout moment, et a donné son accord pour cette passation. Le formulaire de consentement papier a été signé et archivé.
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="ct">
+
+<!-- ============================================================ AAQ-II ============================================================ -->
+<div class="echelle-sep">
+  <div class="echelle-sep-line"></div>
+  <div class="echelle-sep-label">1 — AAQ-II · Flexibilité psychologique</div>
+  <div class="echelle-sep-line"></div>
+</div>
+
+<div class="consigne">
+  <strong>Consigne :</strong> Voici une liste d'affirmations. Indiquez dans quelle mesure chacune est vraie pour vous en choisissant un chiffre de 1 à 7.<br>
+  <span style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.75rem;">
+    <span><strong>1</strong> = Jamais vrai</span><span><strong>4</strong> = Parfois vrai</span><span><strong>7</strong> = Toujours vrai</span>
+  </span>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="aaq-progress" style="width:0%"></div></div>
+<p class="progress-label" id="aaq-progress-label">0 / 10 réponses</p>
+
+<div class="card">
+  <div class="card-h"><h2>AAQ-II — Flexibilité psychologique</h2><span class="card-meta">10 items · Échelle 1–7</span></div>
+  <div class="scale-head">
+    <span>1 — Jamais</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7 — Toujours</span>
+  </div>
+  <div id="aaq-items"></div>
+</div>
+
+<div class="card" id="aaq-results" style="display:none;margin-top:1rem;">
+  <div class="card-h"><h2>Résultats AAQ-II</h2></div>
+  <div style="padding:1rem;" id="aaq-results-body"></div>
+</div>
+<div class="note">Bond et al. (2011) · Version française : Monestès et al. (2009) · Adaptation ABILITY : face validity en cours (pré-test)</div>
+
+<!-- ============================================================ PANAS ============================================================ -->
+<div class="echelle-sep">
+  <div class="echelle-sep-line"></div>
+  <div class="echelle-sep-label">2 — PANAS · Affects</div>
+  <div class="echelle-sep-line"></div>
+</div>
+
+<div class="consigne">
+  <strong>Consigne :</strong> Vous trouverez ci-dessous une liste de mots qui décrivent différents sentiments et émotions. Lisez chaque mot et indiquez dans quelle mesure vous ressentez cette émotion <strong>en ce moment</strong>.<br>
+  <span style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.75rem;">
+    <span><strong>1</strong> = Très légèrement ou pas du tout</span><span><strong>5</strong> = Extrêmement</span>
+  </span>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="panas-progress" style="width:0%"></div></div>
+<p class="progress-label" id="panas-progress-label">0 / 20 réponses</p>
+
+<div class="card">
+  <div class="card-h"><h2>PANAS — Affects positifs et négatifs</h2><span class="card-meta">20 items · Échelle 1–5</span></div>
+  <div class="scale-head" style="padding-left:1.9rem;">
+    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+  </div>
+  <div id="panas-items"></div>
+</div>
+
+<div class="card" id="panas-results" style="display:none;margin-top:1rem;">
+  <div class="card-h"><h2>Résultats PANAS</h2></div>
+  <div style="padding:1rem;" id="panas-results-body"></div>
+</div>
+<div class="note">Watson, Clark &amp; Tellegen (1988) · Version française adaptée · Ancrage modifié pour DI légère : validation par les personnes (pré-test)</div>
+
+<!-- ============================================================ SDI-AR ============================================================ -->
+<div class="echelle-sep">
+  <div class="echelle-sep-line"></div>
+  <div class="echelle-sep-label">3 — SDI-AR · Autodétermination</div>
+  <div class="echelle-sep-line"></div>
+</div>
+
+<div class="consigne">
+  <strong>Consigne :</strong> Voici des phrases qui parlent de toi. Pour chaque phrase, déplace le curseur pour indiquer si tu es d'accord ou pas.<br>
+  <span style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.75rem;color:var(--muted);">
+    <span>← En désaccord</span><span>En accord →</span>
+  </span>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="sdi-progress" style="width:0%"></div></div>
+<p class="progress-label" id="sdi-progress-label">0 / 21 réponses ajustées</p>
+
+<div id="sdi-items"></div>
+
+<div class="card" id="sdi-results" style="display:none;margin-top:1rem;">
+  <div class="card-h"><h2>Résultats SDI-AR</h2></div>
+  <div style="padding:1rem;" id="sdi-results-body"></div>
+</div>
+<div class="note">SDI-AR · Lachapelle, Lussier-Desrochers, Petitpierre, Lana-Fontana, Courbois, Desbiens, Haelewyck &amp; Geurts (2023)</div>
+
+<!-- ============================================================ BOUTON FINAL ============================================================ -->
+<div class="btn-final-row">
+  <p>Une fois les trois échelles renseignées, enregistrez l'ensemble en un seul clic.</p>
+  <button class="btn-big" id="btn-tout-enregistrer" onclick="enregistrerTout()">
+    💾 Enregistrer les trois échelles
+  </button>
+  <div style="margin-top:.7rem;font-size:.75rem;color:var(--muted);" id="export-status"></div>
+  <div style="margin-top:1rem;">
+    <button class="btn btn-ghost" onclick="toutReinitialiser()">Réinitialiser la passation</button>
+  </div>
+</div>
+
+</div><!-- /ct -->
+
+<footer>
+  <div><strong style="color:#fff">IPCRA</strong> — Protocole ABILITY · Brandibas &amp; Sudres · Association Lamourous / SAVS Cahors</div>
+  <div><a href="https://institutipcra.github.io/IPCRA-site/">← Site IPCRA</a></div>
+</footer>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8u4z_8JkcMx5_PyjbPBWomLGdQ1jzFuJpUVzNfkS4XyMBv--WFhGY-POPmvCtYP0A/exec';
+
+// ============================================================
+// IDENTIFICATION
+// ============================================================
+function getIdent() {
+  return {
+    code: document.getElementById('id-code').value.trim(),
+    date: document.getElementById('id-date').value,
+    structure: document.getElementById('id-structure').value.trim(),
+    referent: document.getElementById('id-referent').value.trim(),
+    temps: document.getElementById('id-temps').value,
+    groupe: document.getElementById('id-groupe').value,
+  };
+}
+
+function checkIdent() {
+  const id = getIdent();
+  if (!id.code || !id.date) {
+    alert('Veuillez renseigner le code participant et la date en haut de page.');
+    return false;
+  }
+  if (!document.getElementById('consent-check').checked) {
+    alert('Veuillez confirmer le consentement éclairé avant d\'enregistrer.');
+    document.getElementById('consent-check').scrollIntoView({behavior:'smooth'});
+    return false;
+  }
+  return true;
+}
+
+// ============================================================
+// EXPORT
+// ============================================================
+const _lastPayload = {AAQ: null, PANAS: null, SDI: null};
+
+function exporterSheets(payload) {
+  return fetch(SCRIPT_URL, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+}
+
+function enregistrerTout() {
+  if (!checkIdent()) return;
+
+  // Vérifier AAQ
+  const aaqMissing = AAQ_ITEMS.filter(i => aaqScores[i.n] === 0);
+  if (aaqMissing.length > 0) {
+    alert(`AAQ-II : ${aaqMissing.length} question(s) sans réponse (Q${aaqMissing.map(i=>i.n).join(', Q')}). Veuillez compléter avant d'enregistrer.`);
+    document.getElementById('aaq-progress').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  // Vérifier PANAS
+  const panasMissing = PANAS_ITEMS.filter(i => panasScores[i.n] === 0);
+  if (panasMissing.length > 0) {
+    alert(`PANAS : ${panasMissing.length} question(s) sans réponse (Q${panasMissing.map(i=>i.n).join(', Q')}). Veuillez compléter avant d'enregistrer.`);
+    document.getElementById('panas-progress').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  // Tout est complet — calculer les trois
+  calculerAAQ();
+  calculerPANAS();
+  calculerSDI();
+
+  const btn = document.getElementById('btn-tout-enregistrer');
+  const status = document.getElementById('export-status');
+  btn.disabled = true;
+  btn.textContent = 'Enregistrement en cours…';
+  status.textContent = '';
+
+  // Envoyer les trois requêtes
+  Promise.all([
+    exporterSheets(_lastPayload.AAQ),
+    exporterSheets(_lastPayload.PANAS),
+    exporterSheets(_lastPayload.SDI),
+  ]).then(() => {
+    btn.textContent = '✓ Les trois échelles ont été enregistrées';
+    btn.style.background = '#1a5c3a';
+    status.textContent = 'AAQ-II · PANAS · SDI-AR → Google Sheets';
+  }).catch(() => {
+    btn.disabled = false;
+    btn.textContent = '💾 Enregistrer les trois échelles';
+    alert('Erreur de connexion. Vérifiez votre réseau et réessayez.');
+  });
+}
+
+function toutReinitialiser() {
+  if (!confirm('Réinitialiser les trois échelles ? Toutes les réponses seront effacées.')) return;
+  resetAAQ();
+  resetPANAS();
+  resetSDI();
+  const btn = document.getElementById('btn-tout-enregistrer');
+  btn.disabled = false;
+  btn.textContent = '💾 Enregistrer les trois échelles';
+  btn.style.background = '';
+  document.getElementById('export-status').textContent = '';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ============================================================
+// AAQ-II
+// ============================================================
+const AAQ_ITEMS = [
+  {n:1,  l:"Si j'ai un souvenir désagréable, je le laisse venir.", inv:false},
+  {n:2,  l:"Mes expériences et mes souvenirs douloureux me gênent pour conduire ma vie comme il me tiendrait à cœur de le faire.", inv:true},
+  {n:3,  l:"J'ai peur de mes émotions.", inv:true},
+  {n:4,  l:"J'ai peur de ne pas être capable de contrôler mes inquiétudes et mes émotions.", inv:true},
+  {n:5,  l:"Mes souvenirs douloureux m'empêchent de m'épanouir dans la vie.", inv:true},
+  {n:6,  l:"J'ai le contrôle de ma vie.", inv:false},
+  {n:7,  l:"Les émotions sont une source de problème dans ma vie.", inv:true},
+  {n:8,  l:"J'ai l'impression que la plupart des gens gèrent leur vie mieux que moi.", inv:true},
+  {n:9,  l:"Mes soucis m'empêchent de réussir.", inv:true},
+  {n:10, l:"Mes pensées et mes émotions ne m'empêchent pas de vivre ma vie comme je le veux.", inv:false},
+];
+const aaqScores = {};
+AAQ_ITEMS.forEach(i => aaqScores[i.n] = 0);
+let aaqAnswered = 0;
+
+(function buildAAQ() {
+  const c = document.getElementById('aaq-items');
+  AAQ_ITEMS.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'item-row';
+    const btns = [1,2,3,4,5,6,7].map(v =>
+      `<button type="button" class="sb" id="aaq-${item.n}-${v}" onclick="setAAQ(${item.n},${v})">${v}</button>`
+    ).join('');
+    div.innerHTML = `<div class="item-num">${item.n}</div><div class="item-label">${item.l}</div><div class="item-btns">${btns}</div>`;
+    c.appendChild(div);
+  });
+})();
+
+function setAAQ(n, val) {
+  const wasAnswered = aaqScores[n] !== 0;
+  aaqScores[n] = val;
+  if (!wasAnswered) { aaqAnswered++; updateAAQProgress(); }
+  [1,2,3,4,5,6,7].forEach(v => {
+    const b = document.getElementById(`aaq-${n}-${v}`);
+    if (b) b.className = 'sb' + (v === val ? ' act-pos' : '');
+  });
+}
+
+function updateAAQProgress() {
+  const pct = Math.round(aaqAnswered / 10 * 100);
+  document.getElementById('aaq-progress').style.width = pct + '%';
+  document.getElementById('aaq-progress-label').textContent = `${aaqAnswered} / 10 réponses`;
+}
+
+function calculerAAQ() {
+  let total = 0;
+  const detail = {};
+  AAQ_ITEMS.forEach(item => {
+    const raw = aaqScores[item.n];
+    const val = item.inv ? (8 - raw) : raw;
+    detail[item.n] = {raw, val};
+    total += val;
+  });
+  let niveau, desc;
+  if (total >= 48) { niveau = "Flexibilité élevée"; desc = "Bonne capacité à accepter les expériences intérieures et à agir en accord avec ses valeurs malgré l'inconfort."; }
+  else if (total >= 35) { niveau = "Flexibilité modérée"; desc = "Flexibilité psychologique partielle avec des zones de rigidité ou d'évitement à explorer en séance."; }
+  else { niveau = "Flexibilité limitée"; desc = "Tendance à l'évitement expérientiel et difficulté à accepter les expériences intérieures. À approfondir."; }
+  const id = getIdent();
+  _lastPayload.AAQ = {outil:'AAQ-II', ...id, total, niveau, detail};
+  document.getElementById('aaq-results-body').innerHTML = `
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:.8rem;">${id.code} · ${id.date} · ${id.temps || '—'} · ${id.groupe || '—'}</p>
+    <div class="res-grid">
+      <div class="res-card global">
+        <div class="res-label">Score AAQ-II (flexibilité psychologique)</div>
+        <div class="res-val">${total}<span style="font-size:.9rem;color:rgba(125,212,200,.6)">/70</span></div>
+        <div class="res-sub">Score élevé = flexibilité plus grande · Norme population générale : ~47.5</div>
+      </div>
+    </div>
+    <div class="profil-card">
+      <div class="profil-label">Niveau de flexibilité psychologique</div>
+      <div class="profil-val">${niveau}</div>
+      <div class="profil-desc">${desc}</div>
+    </div>`;
+  document.getElementById('aaq-results').style.display = 'block';
+}
+
+function resetAAQ() {
+  AAQ_ITEMS.forEach(i => { aaqScores[i.n] = 0; });
+  aaqAnswered = 0;
+  updateAAQProgress();
+  [1,2,3,4,5,6,7].forEach(v => AAQ_ITEMS.forEach(i => {
+    const b = document.getElementById(`aaq-${i.n}-${v}`);
+    if (b) b.className = 'sb';
+  }));
+  document.getElementById('aaq-results').style.display = 'none';
+  _lastPayload.AAQ = null;
+}
+
+// ============================================================
+// PANAS
+// ============================================================
+const PANAS_ITEMS = [
+  {n:1,  l:"Intéressé, curieux, motivé.",       pos:true},
+  {n:2,  l:"Stressé, angoissé.",                pos:false},
+  {n:3,  l:"Excité, animé, éveillé.",           pos:true},
+  {n:4,  l:"Contrarié.",                        pos:false},
+  {n:5,  l:"Fort.",                             pos:true},
+  {n:6,  l:"Coupable.",                         pos:false},
+  {n:7,  l:"Apeuré, effrayé.",                  pos:false},
+  {n:8,  l:"Hostile.",                          pos:false},
+  {n:9,  l:"Enthousiaste.",                     pos:true},
+  {n:10, l:"Fier.",                             pos:true},
+  {n:11, l:"Irritable.",                        pos:false},
+  {n:12, l:"Alerte, vigilant.",                 pos:true},
+  {n:13, l:"Honteux.",                          pos:false},
+  {n:14, l:"Inspiré, stimulé.",                 pos:true},
+  {n:15, l:"Nerveux.",                          pos:false},
+  {n:16, l:"Déterminé.",                        pos:true},
+  {n:17, l:"Attentionné, attentif, soigneux.",  pos:true},
+  {n:18, l:"Agité, froussard.",                 pos:false},
+  {n:19, l:"Actif.",                            pos:true},
+  {n:20, l:"Effrayé, craintif.",                pos:false},
+];
+const panasScores = {};
+PANAS_ITEMS.forEach(i => panasScores[i.n] = 0);
+let panasAnswered = 0;
+
+(function buildPANAS() {
+  const c = document.getElementById('panas-items');
+  PANAS_ITEMS.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'item-row';
+    const lclass = item.pos ? 'item-label pos' : 'item-label neg';
+    const btns = [1,2,3,4,5].map(v =>
+      `<button type="button" class="sb" id="pan-${item.n}-${v}" onclick="setPANAS(${item.n},${v},${item.pos})">${v}</button>`
+    ).join('');
+    div.innerHTML = `<div class="item-num">${item.n}</div><div class="${lclass}">${item.l}</div><div class="item-btns">${btns}</div>`;
+    c.appendChild(div);
+  });
+})();
+
+function setPANAS(n, val, pos) {
+  const wasAnswered = panasScores[n] !== 0;
+  panasScores[n] = val;
+  if (!wasAnswered) { panasAnswered++; updatePANASProgress(); }
+  [1,2,3,4,5].forEach(v => {
+    const b = document.getElementById(`pan-${n}-${v}`);
+    if (b) b.className = 'sb' + (v === val ? (pos ? ' act-pos' : ' act-neg') : '');
+  });
+}
+
+function updatePANASProgress() {
+  const pct = Math.round(panasAnswered / 20 * 100);
+  document.getElementById('panas-progress').style.width = pct + '%';
+  document.getElementById('panas-progress-label').textContent = `${panasAnswered} / 20 réponses`;
+}
+
+function calculerPANAS() {
+  const posItems = PANAS_ITEMS.filter(i => i.pos);
+  const negItems = PANAS_ITEMS.filter(i => !i.pos);
+  const scorePos = posItems.reduce((s,i) => s + panasScores[i.n], 0);
+  const scoreNeg = negItems.reduce((s,i) => s + panasScores[i.n], 0);
+  const balance = scorePos - scoreNeg;
+  let profil, profilDesc;
+  if (balance > 15) { profil = "Affect positif dominant"; profilDesc = "Prédominance nette des émotions positives sur les émotions négatives."; }
+  else if (balance > 5) { profil = "Balance positive"; profilDesc = "Légère prédominance des émotions positives."; }
+  else if (balance > -5) { profil = "Balance équilibrée"; profilDesc = "Équilibre entre affects positifs et négatifs."; }
+  else if (balance > -15) { profil = "Balance négative"; profilDesc = "Légère prédominance des émotions négatives. À explorer."; }
+  else { profil = "Affect négatif dominant"; profilDesc = "Prédominance nette des émotions négatives. À prendre en compte en séance."; }
+  const id = getIdent();
+  _lastPayload.PANAS = {outil:'PANAS', ...id, scorePos, scoreNeg, balance, profil};
+  document.getElementById('panas-results-body').innerHTML = `
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:.8rem;">${id.code} · ${id.date} · ${id.temps || '—'} · ${id.groupe || '—'}</p>
+    <div class="res-grid">
+      <div class="res-card pos"><div class="res-label">Affects positifs (AP)</div><div class="res-val">${scorePos}<span style="font-size:.85rem;color:var(--muted)">/50</span></div><div class="res-sub">Norme PA : ~35 (pop. générale)</div></div>
+      <div class="res-card neg"><div class="res-label">Affects négatifs (AN)</div><div class="res-val">${scoreNeg}<span style="font-size:.85rem;color:var(--muted)">/50</span></div><div class="res-sub">Norme NA : ~18 (pop. générale)</div></div>
+      <div class="res-card global"><div class="res-label">Balance affective (AP − AN)</div><div class="res-val">${balance > 0 ? '+' : ''}${balance}</div><div class="res-sub">Positif = prédominance des affects positifs</div></div>
+    </div>
+    <div class="profil-card">
+      <div class="profil-label">Profil affectif</div>
+      <div class="profil-val">${profil}</div>
+      <div class="profil-desc">${profilDesc}</div>
+    </div>`;
+  document.getElementById('panas-results').style.display = 'block';
+}
+
+function resetPANAS() {
+  PANAS_ITEMS.forEach(i => { panasScores[i.n] = 0; });
+  panasAnswered = 0;
+  updatePANASProgress();
+  [1,2,3,4,5].forEach(v => PANAS_ITEMS.forEach(i => {
+    const b = document.getElementById(`pan-${i.n}-${v}`);
+    if (b) b.className = 'sb';
+  }));
+  document.getElementById('panas-results').style.display = 'none';
+  _lastPayload.PANAS = null;
+}
+
+// ============================================================
+// SDI-AR (Lachapelle et al., 2023)
+// ============================================================
+const SDI_COMPOSANTES = [
+  {id:'A', label:'Autonomie',                 questions:[5,9,18],  carac:'Action Volontaire'},
+  {id:'B', label:'Autoinitiation',            questions:[3,13,16], carac:'Action Volontaire'},
+  {id:'C', label:'Autodirection',             questions:[7,14,19], carac:'Action Agentique'},
+  {id:'D', label:'Parcours de pensée',        questions:[2,11,21], carac:'Action Agentique'},
+  {id:'E', label:'Empowerment psychologique', questions:[6,8,15],  carac:'Croyances d\'action contrôlée'},
+  {id:'F', label:'Autoréalisation',           questions:[4,12,20], carac:'Croyances d\'action contrôlée'},
+  {id:'G', label:'Contrôle attendu',          questions:[1,10,17], carac:'Croyances d\'action contrôlée'},
+];
+
+const SDI_ITEMS = [
+  {n:1,  l:"J'ai les compétences pour atteindre mes objectifs."},
+  {n:2,  l:"J'identifie plusieurs solutions pour résoudre un problème."},
+  {n:3,  l:"J'envisage plusieurs possibilités quand je fais des plans pour mon avenir."},
+  {n:4,  l:"Je connais ce que je fais le mieux."},
+  {n:5,  l:"Le week-end, je planifie des activités que j'aime réaliser."},
+  {n:6,  l:"Je persévère pour obtenir ce que je veux."},
+  {n:7,  l:"Je fixe moi-même mes objectifs."},
+  {n:8,  l:"Je pense que faire des efforts m'aide à obtenir ce que je veux."},
+  {n:9,  l:"Je choisis les activités que je veux réaliser."},
+  {n:10, l:"Je travaille fort pour atteindre mes objectifs."},
+  {n:11, l:"Je trouve des moyens de surmonter les obstacles."},
+  {n:12, l:"J'ai confiance en mes capacités."},
+  {n:13, l:"Mes expériences passées m'aident à planifier ce que je vais faire par la suite."},
+  {n:14, l:"Je réfléchis à chacun de mes objectifs."},
+  {n:15, l:"Je fais des choix qui sont importants pour moi."},
+  {n:16, l:"Je cherche de nouvelles expériences qui pourraient me plaire."},
+  {n:17, l:"Je suis capable de me concentrer pour atteindre mes objectifs."},
+  {n:18, l:"Je choisis à quoi ressemble ma chambre."},
+  {n:19, l:"J'agis quand de nouvelles occasions se présentent."},
+  {n:20, l:"Je connais mes forces."},
+  {n:21, l:"Je trouve des moyens d'atteindre mes objectifs."},
+];
+
+const sdiScores = {};
+SDI_ITEMS.forEach(i => sdiScores[i.n] = 8);
+let sdiMoved = new Set();
+
+(function buildSDI() {
+  const c = document.getElementById('sdi-items');
+  SDI_COMPOSANTES.forEach(comp => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginBottom = '.8rem';
+    const head = document.createElement('div');
+    head.className = 'card-h';
+    head.innerHTML = `<h2>${comp.id}. ${comp.label}</h2><span class="card-meta">${comp.carac}</span>`;
+    card.appendChild(head);
+    comp.questions.forEach(qn => {
+      const item = SDI_ITEMS.find(i => i.n === qn);
+      const div = document.createElement('div');
+      div.className = 'sdi-item';
+      div.innerHTML = `
+        <div class="sdi-q">Question ${item.n}</div>
+        <div class="sdi-label">${item.l}</div>
+        <div class="sdi-scale">
+          <span class="sdi-edge">En désaccord</span>
+          <input type="range" class="sdi-slider" min="1" max="15" value="8" id="sdi-q${item.n}"
+            oninput="setSDI(${item.n}, this.value)" onchange="setSDI(${item.n}, this.value)">
+          <span class="sdi-edge">En accord</span>
+        </div>`;
+      card.appendChild(div);
+    });
+    c.appendChild(card);
+  });
+})();
+
+function setSDI(n, val) {
+  sdiScores[n] = parseInt(val);
+  if (!sdiMoved.has(n)) { sdiMoved.add(n); updateSDIProgress(); }
+}
+
+function updateSDIProgress() {
+  const pct = Math.round(sdiMoved.size / 21 * 100);
+  document.getElementById('sdi-progress').style.width = pct + '%';
+  document.getElementById('sdi-progress-label').textContent = `${sdiMoved.size} / 21 réponses ajustées`;
+}
+
+function calculerSDI() {
+  const compScores = {};
+  SDI_COMPOSANTES.forEach(comp => {
+    const moy = comp.questions.reduce((s,q) => s + sdiScores[q], 0) / comp.questions.length;
+    compScores[comp.id] = Math.round(moy / 15 * 100);
+  });
+  const AV  = Math.round((compScores.A + compScores.B) / 2);
+  const AA  = Math.round((compScores.C + compScores.D) / 2);
+  const CAC = Math.round((compScores.E + compScores.F + compScores.G) / 3);
+  const global = Math.round((AV + AA + CAC) / 3);
+  const bar = v => `<div class="bar-wrap"><div class="bar-fill" style="width:${v}%"></div></div>`;
+  const rows = SDI_COMPOSANTES.map(c =>
+    `<tr><td><strong>${c.id}</strong> — ${c.label}</td><td>${c.carac}</td><td>${compScores[c.id]}</td><td>${bar(compScores[c.id])}</td></tr>`
+  ).join('');
+  const id = getIdent();
+  _lastPayload.SDI = {
+    outil:'SDI-AR', ...id, global, AV, AA, CAC,
+    compA:compScores.A, compB:compScores.B, compC:compScores.C,
+    compD:compScores.D, compE:compScores.E, compF:compScores.F, compG:compScores.G,
+    items: {...sdiScores}
+  };
+  document.getElementById('sdi-results-body').innerHTML = `
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:.8rem;">${id.code} · ${id.date} · ${id.temps || '—'} · ${id.groupe || '—'}</p>
+    <div class="res-grid">
+      <div class="res-card global"><div class="res-label">Score global d'autodétermination</div><div class="res-val">${global}<span style="font-size:.9rem;color:rgba(125,212,200,.6)">/100</span></div><div class="res-sub">Moyenne des 3 caractéristiques essentielles</div></div>
+      <div class="res-card pos"><div class="res-label">Action Volontaire (AV)</div><div class="res-val">${AV}</div><div class="res-sub">Composantes A + B</div></div>
+      <div class="res-card pos"><div class="res-label">Action Agentique (AA)</div><div class="res-val">${AA}</div><div class="res-sub">Composantes C + D</div></div>
+      <div class="res-card neutral"><div class="res-label">Croyances d'action (CAC)</div><div class="res-val">${CAC}</div><div class="res-sub">Composantes E + F + G</div></div>
+    </div>
+    <div class="card" style="margin-bottom:.7rem;overflow:hidden;">
+      <div class="card-h"><h2>Détail par composante</h2></div>
+      <table class="comp-table">
+        <tr><th>Composante</th><th>Caractéristique</th><th>/100</th><th>Profil</th></tr>
+        ${rows}
+      </table>
+    </div>`;
+  document.getElementById('sdi-results').style.display = 'block';
+}
+
+function resetSDI() {
+  SDI_ITEMS.forEach(i => {
+    sdiScores[i.n] = 8;
+    const el = document.getElementById('sdi-q' + i.n);
+    if (el) el.value = 8;
+  });
+  sdiMoved.clear();
+  updateSDIProgress();
+  document.getElementById('sdi-results').style.display = 'none';
+  _lastPayload.SDI = null;
+}
+
+// Date par défaut
+document.getElementById('id-date').value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
