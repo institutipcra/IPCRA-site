@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ÉCLAIRE · Protocole d'évaluation IPCRA</title>
+<style>
+:root{--bleu:#1F3864;--bleu2:#2E5597;--fond:#F5F7FB;--ligne:#D5DCE8;--alerte:#B42318;--alerteFond:#FEF3F2;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;background:var(--fond);color:#1d2433;font-size:16px;line-height:1.45}
+header{background:var(--bleu);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.ident{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:#4a5568;margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px;border:1px solid var(--ligne);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tab{flex:1;padding:12px;border:1px solid var(--ligne);border-bottom:none;border-radius:8px 8px 0 0;background:#e8edf6;cursor:pointer;font-weight:600;color:var(--bleu);font-size:15px}
+.tab.actif{background:#fff}
+.panneau{display:none;background:#fff;border:1px solid var(--ligne);border-radius:0 0 8px 8px;padding:8px 18px 18px}
+.panneau.actif{display:block}
+h2{color:var(--bleu);font-size:19px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+h3{color:var(--bleu2);font-size:16px;margin:16px 0 6px}
+.consigne{font-size:14px;color:#4a5568;margin:4px 0 10px}
+.item{padding:10px 0;border-bottom:1px solid #eef1f6}
+.item .q{margin-bottom:6px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{border:1px solid var(--ligne);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px;background:#fafbfd;user-select:none}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label:has(input:checked){background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.grille{display:grid;grid-template-columns:1fr 210px 210px;gap:6px 10px;align-items:center}
+.grille .tete{font-weight:600;font-size:13px;color:#4a5568}
+.score{display:inline-block;background:#e8edf6;color:var(--bleu);border-radius:6px;padding:4px 10px;font-weight:600;margin:8px 0}
+.alerte{display:none;background:var(--alerteFond);border:2px solid var(--alerte);color:var(--alerte);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.alerte.visible{display:block}
+.cases label{display:block;margin:4px 0;font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr 1fr}}
+table.synth{width:100%;border-collapse:collapse;margin-top:8px}
+table.synth td,table.synth th{border:1px solid var(--ligne);padding:7px 9px;text-align:left;font-size:14px}
+table.synth th{background:#e8edf6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--bleu);color:#fff}.b2{background:#e8edf6;color:var(--bleu)}
+#etat{margin-top:12px;font-weight:600}
+.note{font-size:12px;color:#6b7280;margin-top:20px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,.actions,#etat,.consigne-ecran,#bloc-distance{display:none}
+ .panneau{display:block!important;border:none;padding:0}
+ .choix label{display:none}
+ .choix label:has(input:checked){display:inline-block;background:#fff!important;color:#000!important;border:2px solid #000;font-weight:700}
+ .choix:not(:has(input:checked))::after{content:"non renseigné";color:#999;font-style:italic;font-size:13px}
+ .cases label:not(:has(input:checked)){display:none}
+ .item{padding:4px 0;break-inside:avoid}
+ textarea{border:none;min-height:0}
+ .alerte.visible{border:2px solid #B42318}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ÉCLAIRE</h1>
+  <p>Évaluation Clinique des Limitations, de l'Anxiété, de l'Insomnie, du Risque et de l'État dépressif · IPCRA</p>
+</header>
+<div class="wrap">
+
+<div class="ident">
+  <div><label class="f" for="g_initiales">Initiales du patient</label><input type="text" id="g_initiales" placeholder="ex. G.B."></div>
+  <div><label class="f" for="g_ddn">Date de naissance</label><input type="date" id="g_ddn"></div>
+  <div><label class="f" for="g_date">Date de passation</label><input type="date" id="g_date"></div>
+  <div><label class="f" for="g_temps">Temps de mesure</label><select id="g_temps"><option>T1</option><option>T2</option><option>T3</option><option>T4</option></select></div>
+</div>
+<div class="ident" id="bloc-distance" style="margin-top:10px">
+  <div><label class="f" for="g_code">Code de passation (à distance)</label><input type="text" id="g_code" placeholder="ex. K7P3QX" style="text-transform:uppercase"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b2" id="btn-generer" type="button">Générer un code</button></div>
+  <div><label class="f" for="g_cle">Clé clinicien</label><input type="password" id="g_cle" autocomplete="off"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b1" id="btn-recuperer" type="button">Récupérer les réponses du patient</button></div>
+  <div id="etat-recup" style="grid-column:1/-1;font-weight:600"></div>
+</div>
+<div class="ident" id="bloc-patient" style="display:none">
+  <div style="grid-column:1/-1"><p style="margin:0 0 6px">Bonjour. Ce questionnaire prend environ 10 minutes. Répondez seul(e), au calme, en pensant aux dernières semaines. Il n'y a pas de bonne ou de mauvaise réponse.</p></div>
+  <div><label class="f" for="p_code">Code communiqué par votre psychologue</label><input type="text" id="p_code" style="text-transform:uppercase"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab actif" data-p="patient">Questionnaires du patient</button>
+  <button class="tab" data-p="clinicien">Évaluation clinicien</button>
+  <button class="tab" data-p="synthese">Synthèse et envoi</button>
+</div>
+
+<!-- ======================= PATIENT ======================= -->
+<section class="panneau actif" id="p-patient">
+  <h2>Votre humeur ces dernières semaines</h2>
+  <p class="consigne">Au cours des <b>2 dernières semaines</b>, à quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?</p>
+  <div id="phq"></div>
+  <div class="alerte" id="alerte-patient">Vous avez indiqué avoir des pensées de mort ou de vous faire du mal. Parlez-en à votre psychologue dès maintenant. En cas d'urgence, appelez le 3114 (prévention du suicide, 24 h/24, gratuit) ou le 15.</div>
+
+  <h2>Votre anxiété ces dernières semaines</h2>
+  <p class="consigne">Au cours des <b>2 dernières semaines</b>, à quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?</p>
+  <div id="gad"></div>
+
+  <h2>Vos difficultés dans la vie quotidienne</h2>
+  <p class="consigne">Ce questionnaire se rapporte aux difficultés causées par votre état de santé : une maladie ou un malaise, ou tout autre problème de santé, de courte durée ou chronique, une blessure, des problèmes mentaux ou émotionnels, des problèmes liés à l'alcool ou aux drogues. Pensez aux <b>30 derniers jours</b>. Durant les 30 derniers jours, combien de difficultés avez-vous eues pour :</p>
+  <div id="whodas"></div>
+  <div class="item"><div class="q">H1. Au total, durant les 30 derniers jours, pendant combien de jours avez-vous eu ces difficultés ?</div><input type="number" id="who_h1" min="0" max="30" style="max-width:120px"></div>
+  <div class="item"><div class="q">H2. Durant les 30 derniers jours, pendant combien de jours avez-vous été incapable d'effectuer vos activités habituelles ou votre travail du fait de votre état de santé ?</div><input type="number" id="who_h2" min="0" max="30" style="max-width:120px"></div>
+  <div class="item"><div class="q">H3. Durant les 30 derniers jours, sans compter les jours où vous étiez totalement incapable, pendant combien de jours avez-vous diminué ou réduit vos activités habituelles ou votre travail du fait de votre état de santé ?</div><input type="number" id="who_h3" min="0" max="30" style="max-width:120px"></div>
+  <div class="alerte" id="alerte-h">Le total des jours H2 et H3 ne peut pas dépasser 30 : H3 exclut les jours d'incapacité totale comptés en H2. Merci de vérifier.</div>
+  <p class="consigne ecran-seance" style="margin-top:16px">Merci. Vous pouvez rendre la tablette ou l'ordinateur à votre psychologue.</p>
+  <div class="actions ecran-distance" style="display:none"><button class="b b1" id="btn-envoyer-patient" type="button">Envoyer mes réponses</button></div>
+  <div id="etat-patient" class="ecran-distance" style="display:none;margin-top:10px;font-weight:600"></div>
+</section>
+
+<!-- ======================= CLINICIEN ======================= -->
+<section class="panneau" id="p-clinicien">
+
+  <h2>1. Cadre</h2>
+  <div class="cases">
+    <label><input type="checkbox" id="c_accord"> Accord du patient pour la transmission du rapport au psychiatre et au médecin traitant</label>
+    <label><input type="checkbox" id="c_relire"> Le patient souhaite relire le rapport</label>
+  </div>
+  <label class="f" for="c_motif">Motif de l'évaluation</label><input type="text" id="c_motif" placeholder="ex. rapport au psychiatre, recours MDPH">
+
+  <h2>2. Risque suicidaire : C-SSRS, version française</h2>
+  <p class="consigne">Columbia Suicide Severity Rating Scale, évaluation vie entière / récente, version du 14/01/09 (Posner et al.) ; version française reproduite par la HAS (2021) avec l'autorisation du Dr Posner. © 2008 The Research Foundation for Mental Hygiene, Inc. Posez les questions 1 et 2. Si les deux sont négatives, passez aux comportements. Si la question 2 est positive, posez 3, 4 et 5. Si 1 ou 2 est positive, cotez l'intensité.</p>
+  <p class="consigne">Périodes : « depuis la naissance » (moment où il/elle s'est senti(e) le plus suicidaire) et période récente (la version HAS indique « au cours des derniers mois » pour l'idéation et « au cours des 3 derniers mois » pour les comportements).</p>
+  <h3>Idéation suicidaire</h3>
+  <div class="grille" id="cssrs"><div class="tete">Question</div><div class="tete">Depuis la naissance</div><div class="tete">Période récente</div></div>
+  <label class="f" for="c_pire_quand" style="margin-top:10px">Description (moment le plus suicidaire, circonstances)</label><input type="text" id="c_pire_quand">
+  <h3>Intensité de l'idéation (type le plus grave)</h3>
+  <div class="grille" id="cssrs_i"><div class="tete">Dimension</div><div class="tete">Depuis la naissance</div><div class="tete">Période récente</div></div>
+  <div><span class="score" id="s_cssrs_int">Intensité : non cotée</span></div>
+  <label class="f" for="c_intensite" style="margin-top:6px">Notes sur l'intensité</label><textarea id="c_intensite"></textarea>
+  <h3>Comportement suicidaire</h3>
+  <div class="grille" id="cssrs_c"><div class="tete">Question</div><div class="tete">Depuis la naissance</div><div class="tete">3 derniers mois</div></div>
+  <div class="deux" style="margin-top:10px">
+    <div><label class="f" for="c_nb_ts">Nombre total de tentatives avérées</label><input type="number" min="0" id="c_nb_ts"></div>
+    <div><label class="f" for="c_nb_int">Nombre de tentatives interrompues</label><input type="number" min="0" id="c_nb_int"></div>
+    <div><label class="f" for="c_nb_av">Nombre de tentatives avortées</label><input type="number" min="0" id="c_nb_av"></div>
+    <div><label class="f" for="c_letalite">Létalité observée (0 à 5) ou potentielle (0 à 2), si tentative avérée</label><input type="text" id="c_letalite" placeholder="ex. plus récente : 0 ; potentielle : 2"></div>
+  </div>
+  <h3>Compléments cliniques (hors C-SSRS)</h3>
+  <div class="grille" id="cssrs_x"><div class="tete">Question</div><div class="tete">Depuis la naissance</div><div class="tete">Actuellement</div></div>
+  <label style="display:block;margin-top:10px"><input type="checkbox" id="c_moyen_letal"> Moyen à forte létalité (pendaison, arme à feu, précipitation, stock important de médicaments)</label>
+  <label class="f" for="c_comport_notes" style="margin-top:10px">Précisions (dates, moyens, circonstances)</label><textarea id="c_comport_notes"></textarea>
+  <h3>Cotation RUD</h3>
+  <div class="deux">
+    <div><label class="f">Risque (vulnérabilité)</label><div class="choix" data-nom="rud_r" data-vals="1,2,3"></div></div>
+    <div><label class="f">Urgence (intention, délai)</label><div class="choix" data-nom="rud_u" data-vals="1,2,3"></div></div>
+    <div><label class="f">Dangerosité (létalité, accès)</label><div class="choix" data-nom="rud_d" data-vals="1,2,3"></div></div>
+    <div><label class="f">Niveau global retenu</label><div class="choix" data-nom="rud_global" data-vals="Faible,Modéré,Élevé"></div></div>
+  </div>
+  <label class="f" for="c_protection" style="margin-top:10px">Facteurs de protection (soutien, alliance, projection, contrôle des impulsions)</label><textarea id="c_protection"></textarea>
+  <div class="cases" style="margin-top:8px">
+    <label><input type="checkbox" id="c_plan_secu"> Plan de sécurité construit avec le patient</label>
+    <label><input type="checkbox" id="c_numeros"> Numéros remis (3114, 15)</label>
+    <label><input type="checkbox" id="c_moyen_eloigne"> Éloignement du moyen discuté</label>
+    <label><input type="checkbox" id="c_info_medecins"> Information du psychiatre et du médecin traitant</label>
+    <label><input type="checkbox" id="c_urgences"> Orientation vers les urgences</label>
+  </div>
+  <div class="alerte" id="alerte-clin"></div>
+
+  <h2>3. Dépression : Hamilton HDRS-17</h2>
+  <p class="consigne">Items marqués 0-2 ou 0-4. Les items 11 à 16 ont une forte composante somatique : leur sous-total aide la lecture clinique dans un contexte de maladie inflammatoire, ce n'est pas un score validé.</p>
+  <div id="hdrs"></div>
+  <div><span class="score" id="s_hdrs">HDRS-17 : 0 / 52</span> <span class="score" id="s_hdrs_soma">Items 11 à 16 : 0</span></div>
+  <h3>Repérage d'un épisode dépressif caractérisé</h3>
+  <p class="consigne">Au moins cinq symptômes depuis au moins deux semaines, presque tous les jours, dont l'humeur dépressive ou la perte d'intérêt. Le diagnostic et l'exclusion d'une cause médicale relèvent du psychiatre.</p>
+  <div class="cases" id="edc"></div>
+  <div><span class="score" id="s_edc">Symptômes présents : 0 / 9</span></div>
+  <label class="f" for="c_edc_duree">Durée de l'épisode</label><input type="text" id="c_edc_duree">
+
+  <h2>4. Anxiété et retrait social</h2>
+  <div class="cases">
+    <label><input type="checkbox" id="c_repli_social"> Versant social : peur du regard, du jugement</label>
+    <label><input type="checkbox" id="c_repli_agora"> Versant agoraphobique : peur d'un malaise, de la douleur, de ne pas pouvoir rentrer</label>
+    <label><input type="checkbox" id="c_repli_depr"> Versant dépressif : absence d'élan, d'énergie</label>
+  </div>
+  <label class="f" for="c_repli_notes">Rôle de l'entourage et du soutien social, situations évitées</label><textarea id="c_repli_notes"></textarea>
+
+  <h2>5. Sommeil : ISI (saisie depuis la version papier)</h2>
+  <div id="isi"></div>
+  <span class="score" id="s_isi">ISI : 0 / 28</span>
+  <label class="f" for="c_sommeil_profil">Profil des nuits (horaires, réveils, causes, siestes, traitements)</label><textarea id="c_sommeil_profil"></textarea>
+  <label><input type="checkbox" id="c_agenda"> Agenda du sommeil remis</label>
+
+  <h2>6. Douleur : Questionnaire Concis sur les Douleurs (saisie depuis la version papier)</h2>
+  <p class="consigne">Intensité de 0 (pas de douleur) à 10 (pire douleur imaginable) ; gêne de 0 (aucune) à 10 (gêne totale), sur les dernières 24 heures.</p>
+  <div id="qcd"></div>
+  <div><span class="score" id="s_qcd">Gêne moyenne : non renseignée</span></div>
+
+  <h2>7. Retentissement fonctionnel : exemples concrets</h2>
+  <div id="fonct"></div>
+
+  <h2>8. Parcours et traitements</h2>
+  <div id="parcours"></div>
+
+  <h2>9. Observations cliniques</h2>
+  <textarea id="c_observations" style="min-height:110px" placeholder="Présentation, contact, ralentissement observé, contre-transfert..."></textarea>
+</section>
+
+<!-- ======================= SYNTHESE ======================= -->
+<section class="panneau" id="p-synthese">
+  <h2>Synthèse des scores</h2>
+  <table class="synth"><thead><tr><th>Outil</th><th>Score</th><th>Lecture</th></tr></thead><tbody id="synth"></tbody></table>
+  <div class="actions">
+    <button class="b b1" id="btn-envoyer">Envoyer vers le Google Sheet</button>
+    <button class="b b2" id="btn-json">Télécharger une copie (JSON)</button>
+    <button class="b b2" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+  <div id="etat"></div>
+  <p class="note">Outils : PHQ-9 (Kroenke, Spitzer & Williams, 2001) ; GAD-7 (Spitzer et al., 2006) ; WHODAS 2.0, version française 12 items auto-administrée (OMS ; Üstün et al., 2010), usage par le clinicien avec ses propres patients ; ISI (Bastien, Vallières & Morin, 2001) ; HDRS-17 (Hamilton, 1960) ; grille RUD (conférence de consensus FFP et ANAES, 2000) ; Questionnaire Concis sur les Douleurs, version française du Brief Pain Inventory (Cleeland &amp; Ryan, 1994) ; C-SSRS, version française vie entière / récente (Posner et al., 2011 ; HAS, 2021).</p>
+</section>
+</div>
+
+<script>
+// ---------- Configuration ----------
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYf7zM-MDA7DRt6ogTpWA6s-W5Ip95tvU03Ujv4GlJ6czGKWuwNr0mHvsXlhKhHwlq/exec';
+const VERSION = 'ECLAIRE v1.3';
+
+// ---------- Contenus ----------
+const FREQ4 = ['Jamais','Plusieurs jours','Plus de la moitié du temps','Presque tous les jours'];
+const itemsPHQ9 = [
+ "Peu d'intérêt ou de plaisir à faire les choses",
+ "Être triste, déprimé(e) ou désespéré(e)",
+ "Difficultés à s'endormir ou à rester endormi(e), ou dormir trop",
+ "Se sentir fatigué(e) ou manquer d'énergie",
+ "Avoir peu d'appétit ou manger trop",
+ "Avoir une mauvaise opinion de soi-même, ou avoir le sentiment d'être nul(le), ou d'avoir déçu sa famille ou soi-même",
+ "Avoir du mal à se concentrer, par exemple pour lire ou regarder la télévision",
+ "Bouger ou parler si lentement que les autres auraient pu le remarquer. Ou au contraire, être si agité(e) que vous avez eu du mal à tenir en place",
+ "Avoir des pensées qu'il vaudrait mieux mourir ou qu'on voudrait se faire du mal d'une façon ou d'une autre"];
+const itemsGAD7 = [
+ "Vous sentir nerveux(se), anxieux(se) ou à bout",
+ "Ne pas être capable d'arrêter de vous inquiéter ou de contrôler vos inquiétudes",
+ "Vous inquiéter trop à propos de différentes choses",
+ "Avoir du mal à vous détendre",
+ "Être tellement agité(e) qu'il est difficile de rester en place",
+ "Devenir facilement contrarié(e) ou irritable",
+ "Avoir peur que quelque chose de terrible puisse se produire"];
+const WHO5 = ['Aucune','Légère','Modérée','Sévère','Extrême / ne peut pas faire'];
+const itemsWHODAS = [
+ "S1. Être debout pour de longues périodes, comme 30 minutes ?",
+ "S2. Vous occuper de vos responsabilités ménagères ?",
+ "S3. Apprendre une nouvelle tâche, ou par exemple découvrir un nouveau lieu ?",
+ "S4. À quel point est-ce un problème de vous engager dans des activités communautaires (par exemple fêtes, activité religieuse ou autre) de la même façon que les autres ?",
+ "S5. À quel point avez-vous été émotionnellement affecté(e) par votre état de santé ?",
+ "S6. Vous concentrer sur une tâche pendant dix minutes ?",
+ "S7. Marcher une longue distance, comme 1 kilomètre ?",
+ "S8. Laver votre corps tout entier ?",
+ "S9. Vous habiller ?",
+ "S10. Avoir affaire à des personnes que vous ne connaissez pas ?",
+ "S11. Entretenir une relation d'amitié ?",
+ "S12. Faire votre travail ou vos activités quotidiennes ?"];
+const cssrsIdeation = [
+ ["id1","1. Désir d'être mort(e). Avez-vous souhaité être mort(e) ou vous endormir et ne jamais vous réveiller ?"],
+ ["id2","2. Pensées suicidaires actives non spécifiques. Avez-vous réellement pensé à vous suicider ?"],
+ ["id3","3. Idéation active avec définition de moyens (sans scénario), sans intention. Avez-vous pensé à la manière dont vous vous y prendriez ?"],
+ ["id4","4. Idéation active avec intention de passage à l'acte, sans scénario précis. Avez-vous eu des pensées de ce genre et l'intention de passer à l'acte ?"],
+ ["id5","5. Idéation active avec scénario précis et intention. Avez-vous commencé ou fini d'élaborer un scénario détaillé ? Avez-vous l'intention de le mettre à exécution ?"]];
+const cssrsIntens = [
+ ["int_type","Type d'idéation le plus grave (1 à 5)",["1","2","3","4","5"]],
+ ["int_freq","Fréquence : (1) moins d'une fois par semaine, (2) une fois par semaine, (3) 2 à 5 fois par semaine, (4) tous les jours ou presque, (5) plusieurs fois par jour",["1","2","3","4","5"]],
+ ["int_duree","Durée : (1) quelques instants, (2) moins d'une heure, (3) 1 à 4 heures, (4) 4 à 8 heures, (5) plus de 8 heures ou en permanence",["1","2","3","4","5"]],
+ ["int_maitrise","Maîtrise : (1) facilement, (2) légères difficultés, (3) quelques difficultés, (4) grandes difficultés, (5) incapable, (0) n'essaie pas",["0","1","2","3","4","5"]],
+ ["int_dissuasifs","Éléments dissuasifs : (1) ont véritablement empêché, (2) ont probablement arrêté, (3) ne sait pas, (4) très probablement aucun, (5) pas du tout arrêté, (0) sans objet",["0","1","2","3","4","5"]],
+ ["int_causes","Causes : (1) uniquement attirer l'attention ou faire réagir, (2) principalement, (3) autant l'un que l'autre, (4) principalement faire cesser la douleur, (5) uniquement faire cesser la douleur, (0) sans objet",["0","1","2","3","4","5"]]];
+const cssrsComport = [
+ ["cp1","Tentative avérée. Avez-vous fait une tentative de suicide ? Avez-vous fait quelque chose de dangereux qui aurait pu entraîner votre mort ?"],
+ ["cp6","Comportement auto-agressif sans intention de suicide"],
+ ["cp2","Tentative interrompue. Vous est-il arrivé de commencer à faire quelque chose pour tenter de mettre fin à vos jours, mais d'en être empêché(e) par quelqu'un ou quelque chose ?"],
+ ["cp3","Tentative avortée. Vous est-il arrivé de commencer à faire quelque chose pour mettre fin à vos jours, mais de vous arrêter de vous-même ?"],
+ ["cp4","Préparatifs. Avez-vous pris certaines mesures pour faire une tentative ou préparer votre suicide (rassembler des comprimés, vous procurer une arme, donner des objets, écrire une lettre) ?"]];
+const cssrsCompl = [["cp5","Moyen envisagé encore accessible"]];
+const itemsHDRS = [
+ ["Humeur dépressive",4],["Sentiment de culpabilité",4],["Suicide",4],["Insomnie du début de nuit",2],["Insomnie du milieu de nuit",2],
+ ["Insomnie du matin (réveil précoce)",2],["Travail et activités",4],["Ralentissement (observé)",4],["Agitation",4],["Anxiété psychique",4],
+ ["Anxiété somatique",4],["Symptômes gastro-intestinaux",2],["Symptômes somatiques généraux",2],["Symptômes génitaux",2],["Hypocondrie",4],
+ ["Perte de poids",2],["Prise de conscience (insight)",2]];
+const itemsEDC = ["Humeur dépressive","Perte d'intérêt ou de plaisir","Modification de l'appétit ou du poids","Insomnie ou hypersomnie",
+ "Agitation ou ralentissement psychomoteur","Fatigue, perte d'énergie","Dévalorisation, culpabilité excessive","Difficultés de concentration, indécision","Pensées de mort, idées suicidaires"];
+const itemsISI = ["Difficulté d'endormissement","Difficulté à rester endormi","Réveil trop tôt","Satisfaction à l'égard du sommeil actuel",
+ "Retentissement sur le fonctionnement quotidien","Visibilité du problème pour les autres","Inquiétude, détresse liée au sommeil"];
+const qcdIntens = [["qcd_max","Douleur la plus intense"],["qcd_min","Douleur la plus faible"],["qcd_moy","Douleur en moyenne"],["qcd_act","Douleur en ce moment"]];
+const qcdGene = [["qcd_g1","Activité générale"],["qcd_g2","Humeur"],["qcd_g3","Capacité à marcher"],["qcd_g4","Travail habituel (dans la maison et à l'extérieur)"],
+ ["qcd_g5","Relations avec les autres"],["qcd_g6","Sommeil"],["qcd_g7","Goût de vivre"]];
+const champsFonct = [["f_journee","Journée type"],["f_sorties","Sorties, courses, transports, rendez-vous (accompagnement par l'entourage)"],["f_hygiene","Hygiène, repas, entretien du logement"],
+ ["f_demarches","Démarches administratives, courrier"],["f_relations","Relations, contacts sociaux"],["f_concentration","Concentration, lecture, écrans"],["f_reprise","Dernière tentative de reprise d'activité"]];
+const champsParcours = [["pa_emploi","Emploi occupé, date et circonstances de l'arrêt"],["pa_psy","Suivi psychiatrique depuis"],["pa_psychotropes","Traitements psychotropes et doses"],
+ ["pa_autres_ttt","Autres traitements (douleur, anti-inflammatoires)"],["pa_specialistes","Spécialistes consultés, examens en attente"],["pa_hospit","Hospitalisations"]];
+
+// ---------- Construction ----------
+const $ = id => document.getElementById(id);
+function radios(nom, labels, vals){
+  return '<div class="choix">' + labels.map((l,i)=>`<label><input type="radio" name="${nom}" value="${vals?vals[i]:i}">${l}</label>`).join('') + '</div>';
+}
+function blocItems(cible, prefixe, items, labels){
+  $(cible).innerHTML = items.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios(prefixe+'_'+i, labels)}</div>`).join('');
+}
+blocItems('phq','phq',itemsPHQ9,FREQ4);
+blocItems('gad','gad',itemsGAD7,FREQ4);
+$('whodas').innerHTML = itemsWHODAS.map((t,i)=>`<div class="item"><div class="q">${t}</div>${radios('who_'+i, WHO5)}</div>`).join('');
+function grille3(cible, rows){
+  $(cible).insertAdjacentHTML('beforeend', rows.map(([k,t])=>`<div>${t}</div><div>${radios(k+'_a',['Oui','Non'],['oui','non'])}</div><div>${radios(k+'_b',['Oui','Non'],['oui','non'])}</div>`).join(''));
+}
+grille3('cssrs', cssrsIdeation); grille3('cssrs_c', cssrsComport); grille3('cssrs_x', cssrsCompl);
+$('cssrs_i').insertAdjacentHTML('beforeend', cssrsIntens.map(([k,t,v])=>`<div style="font-size:14px">${t}</div><div>${radios(k+'_a',v,v)}</div><div>${radios(k+'_b',v,v)}</div>`).join(''));
+document.querySelectorAll('.choix[data-nom]').forEach(el=>{
+  const v = el.dataset.vals.split(','); el.outerHTML = radios(el.dataset.nom, v, v);
+});
+$('hdrs').innerHTML = itemsHDRS.map(([t,max],i)=>{
+  const vals=[...Array(max+1).keys()];
+  return `<div class="item"><div class="q">${i+1}. ${t} <span style="color:#6b7280;font-size:13px">(0-${max})</span></div>${radios('hdrs_'+i, vals.map(String))}</div>`;}).join('');
+$('edc').innerHTML = itemsEDC.map((t,i)=>`<label><input type="checkbox" id="edc_${i}"> ${t}</label>`).join('');
+$('isi').innerHTML = itemsISI.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('isi_'+i,['0','1','2','3','4'])}</div>`).join('');
+const zeroDix = [...Array(11).keys()].map(String);
+$('qcd').innerHTML = '<h3>Intensité</h3>' + qcdIntens.map(([k,t])=>`<div class="item"><div class="q">${t}</div>${radios(k,zeroDix)}</div>`).join('')
+  + '<h3>Gêne causée par la douleur</h3>' + qcdGene.map(([k,t])=>`<div class="item"><div class="q">${t}</div>${radios(k,zeroDix)}</div>`).join('');
+$('fonct').innerHTML = champsFonct.map(([k,t])=>`<label class="f" for="${k}" style="margin-top:8px">${t}</label><textarea id="${k}"></textarea>`).join('');
+$('parcours').innerHTML = champsParcours.map(([k,t])=>`<label class="f" for="${k}" style="margin-top:8px">${t}</label><input type="text" id="${k}">`).join('');
+$('g_date').valueAsDate = new Date();
+
+// ---------- Onglets ----------
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('actif',x===b));
+  document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+b.dataset.p));
+  majSynthese(); window.scrollTo(0,0);
+}));
+
+// ---------- Lecture et scores ----------
+function val(nom){ const r=document.querySelector(`input[name="${nom}"]:checked`); return r?r.value:''; }
+function num(nom){ const v=val(nom); return v===''?null:Number(v); }
+function somme(prefixe,n){ let s=0,manq=0; for(let i=0;i<n;i++){const v=num(prefixe+'_'+i); if(v===null)manq++; else s+=v;} return {s,manq}; }
+const lPHQ = s=> s<=4?'Minimal':s<=9?'Léger':s<=14?'Modéré':s<=19?'Modérément sévère':'Sévère';
+const lGAD = s=> s<=4?'Minimal':s<=9?'Léger':s<=14?'Modéré':'Sévère';
+const lISI = s=> s<=7?'Pas d\'insomnie cliniquement significative':s<=14?'Insomnie sub-clinique':s<=21?'Insomnie clinique modérée':'Insomnie clinique sévère';
+const lHDRS = s=> s<=7?'Absence de dépression':s<=13?'Dépression légère':s<=18?'Dépression modérée':s<=22?'Dépression sévère':'Dépression très sévère';
+function calc(){
+  const phq=somme('phq',9), gad=somme('gad',7), who=somme('who',12), isi=somme('isi',7), hdrs=somme('hdrs',17);
+  let soma=0; for(let i=10;i<=15;i++){const v=num('hdrs_'+i); if(v!==null)soma+=v;}
+  const edc=itemsEDC.reduce((a,_,i)=>a+($('edc_'+i).checked?1:0),0);
+  const gene=qcdGene.map(([k])=>num(k)).filter(v=>v!==null);
+  const geneMoy = gene.length? Math.round(gene.reduce((a,b)=>a+b,0)/gene.length*10)/10 : null;
+  return {phq,gad,who,isi,hdrs,soma,edc,geneMoy,phq9:num('phq_8'),hdrs3:num('hdrs_2')};
+}
+function rudSuggere(){
+  const c=calc(), o={r:0,u:0,d:0,rWhy:[],uWhy:[],dWhy:[]};
+  const up=(k,n,why)=>{ if(n>o[k]) o[k]=n; o[k+'Why'].push(why); };
+  if(c.edc>=5) up('r',3,'épisode dépressif probable');
+  if(c.phq.manq<9 && c.phq.s>=20) up('r',3,'PHQ-9 sévère');
+  if(c.hdrs.manq<17 && c.hdrs.s>=19) up('r',3,'Hamilton sévère');
+  if(val('cp1_a')==='oui') up('r',3,'antécédent de tentative');
+  if(val('cp3_a')==='oui'||val('cp2_a')==='oui') up('r',3,'tentative interrompue ou avortée');
+  if(val('cp4_b')==='oui') up('u',3,'préparatifs récents');
+  if(val('id5_b')==='oui') up('u',3,'plan avec intention récente');
+  else if(val('id4_b')==='oui') up('u',2,'intention récente');
+  else if(val('id3_b')==='oui') up('u',2,'moyen envisagé récemment');
+  if(c.phq9===3) up('u',2,'PHQ-9 item 9 presque tous les jours');
+  const acces = val('cp5_b')==='oui'||val('cp5_a')==='oui';
+  if(acces && $('c_moyen_letal').checked) up('d',3,'moyen létal accessible');
+  else if(acces) up('d',2,'moyen accessible');
+  else if($('c_moyen_letal').checked) up('d',2,'moyen létal identifié');
+  return o;
+}
+function txtManq(m){ return m? ` (${m} item${m>1?'s':''} manquant${m>1?'s':''})`:''; }
+function majAlertes(){
+  const c=calc();
+  $('alerte-patient').classList.toggle('visible', c.phq9!==null && c.phq9>0);
+  const msgs=[];
+  if(c.phq9!==null && c.phq9>0) msgs.push(`PHQ-9 item 9 positif (${FREQ4[c.phq9]}).`);
+  if(c.hdrs3!==null && c.hdrs3>=2) msgs.push(`HDRS item 3 (suicide) coté ${c.hdrs3} : vérifier les critères Urgence et Dangerosité de la RUD.`);
+  if(val('id5_b')==='oui'||val('id4_b')==='oui') msgs.push('Intention suicidaire sur la période récente.');
+  if(val('cp5_b')==='oui'||val('cp5_a')==='oui') msgs.push('Moyen prévu encore accessible.');
+  if(val('rud_global')==='Élevé') msgs.push('Niveau RUD global élevé : envisager une orientation vers les urgences.');
+  const s=rudSuggere(), ecarts=[];
+  const lv={'1':1,'2':2,'3':3}, gl={'Faible':1,'Modéré':2,'Élevé':3};
+  if(s.r && (lv[val('rud_r')]||0)<s.r) ecarts.push(`Risque : au moins ${s.r} (${s.rWhy.join(', ')})`);
+  if(s.u && (lv[val('rud_u')]||0)<s.u) ecarts.push(`Urgence : au moins ${s.u} (${s.uWhy.join(', ')})`);
+  if(s.d && (lv[val('rud_d')]||0)<s.d) ecarts.push(`Dangerosité : au moins ${s.d} (${s.dWhy.join(', ')})`);
+  const gMin=Math.max(s.r||0,s.u||0,s.d||0, ...['rud_r','rud_u','rud_d'].map(k=>lv[val(k)]||0));
+  if(gMin && (gl[val('rud_global')]||0)<gMin) ecarts.push(`Niveau global : au moins ${['','Faible','Modéré','Élevé'][gMin]} (on retient le niveau le plus élevé des trois dimensions)`);
+  if(ecarts.length) msgs.push('Cotation RUD plus basse que les éléments saisis :<br>&nbsp;&nbsp;' + ecarts.join('<br>&nbsp;&nbsp;'));
+  const h2=Number($('who_h2').value||0), h3=Number($('who_h3').value||0);
+  $('alerte-h').classList.toggle('visible', h2+h3>30);
+  if(h2+h3>30) msgs.push('WHODAS : H2 + H3 dépasse 30 jours.');
+  const a=$('alerte-clin'); a.innerHTML=msgs.join('<br>'); a.classList.toggle('visible',msgs.length>0);
+}
+function majScores(){
+  const c=calc();
+  $('s_hdrs').textContent=`HDRS-17 : ${c.hdrs.s} / 52${txtManq(c.hdrs.manq)}`;
+  $('s_hdrs_soma').textContent=`Items 11 à 16 : ${c.soma} · Hors items 11 à 16 : ${c.hdrs.s-c.soma}`;
+  const intSum=p=>{const ks=['int_freq','int_duree','int_maitrise','int_dissuasifs','int_causes']; const v=ks.map(k=>num(k+'_'+p)); return v.every(x=>x===null)?null:v.reduce((s,x)=>s+(x||0),0);};
+  const ia=intSum('a'), ib=intSum('b');
+  $('s_cssrs_int').textContent=`Intensité (somme des 5 dimensions) : depuis la naissance ${ia===null?'non cotée':ia+' / 25'} · récente ${ib===null?'non cotée':ib+' / 25'}`;
+  $('s_edc').textContent=`Symptômes présents : ${c.edc} / 9`;
+  $('s_isi').textContent=`ISI : ${c.isi.s} / 28${txtManq(c.isi.manq)}`;
+  $('s_qcd').textContent= c.geneMoy===null?'Gêne moyenne : non renseignée':`Gêne moyenne : ${c.geneMoy} / 10`;
+}
+function majSynthese(){
+  const c=calc();
+  const L=(o,n,f)=> o.manq===n?'non renseigné':f(o.s);
+  const rows=[
+   ['PHQ-9', `${c.phq.s} / 27${txtManq(c.phq.manq)}`, `${L(c.phq,9,lPHQ)} · item 9 : ${c.phq9===null?'non renseigné':FREQ4[c.phq9]}`],
+   ['GAD-7', `${c.gad.s} / 21${txtManq(c.gad.manq)}`, L(c.gad,7,lGAD)],
+   ['WHODAS 2.0 (12 items)', `${c.who.s} / 48${txtManq(c.who.manq)}`, `${Math.round(c.who.s/48*100)} % du maximum · jours avec difficultés : ${$('who_h1').value||'?'} · incapacité totale : ${$('who_h2').value||'?'} · activités réduites : ${$('who_h3').value||'?'}`],
+   ['HDRS-17', `${c.hdrs.s} / 52${txtManq(c.hdrs.manq)}`, `${L(c.hdrs,17,lHDRS)} · items 11 à 16 : ${c.soma} · hors items 11 à 16 : ${c.hdrs.s-c.soma}`],
+   ['Repérage EDC', `${c.edc} / 9`, `Durée : ${$('c_edc_duree').value||'non précisée'}`],
+   ['ISI', `${c.isi.s} / 28${txtManq(c.isi.manq)}`, L(c.isi,7,lISI)],
+   ['Douleur (QCD)', c.geneMoy===null?'non renseigné':`gêne ${c.geneMoy} / 10`, `Moyenne : ${val('qcd_moy')||'?'} · max : ${val('qcd_max')||'?'} · actuelle : ${val('qcd_act')||'?'}`],
+   ['RUD', `R ${val('rud_r')||'?'} · U ${val('rud_u')||'?'} · D ${val('rud_d')||'?'}`, `Niveau global : ${val('rud_global')||'non coté'}`]];
+  $('synth').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+document.addEventListener('change',()=>{majAlertes();majScores();majSynthese();});
+document.addEventListener('input',()=>{majAlertes();majSynthese();});
+let modifie=false; document.addEventListener('change',()=>{modifie=true;});
+window.addEventListener('beforeunload',e=>{ if(modifie){ e.preventDefault(); e.returnValue=''; } });
+
+// ---------- Export ----------
+function genererIdentifiant(){
+  const ini=($('g_initiales').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  const d=$('g_ddn').value||''; let code='';
+  if(d){const [a,m,j]=d.split('-'); code=`${j}${m}${a.slice(2)}`;}
+  return `${ini}${code}`||'—';
+}
+function payload(){
+  const c=calc(), p={};
+  p.horodatage=new Date().toISOString(); p.version=VERSION; p.identifiant=genererIdentifiant();
+  p.temps=$('g_temps').value; p.code=($('g_code').value||'').trim().toUpperCase(); p.date_passation=$('g_date').value;
+  p.phq9_score=c.phq.s; p.phq9_label=lPHQ(c.phq.s); p.phq9_item9=c.phq9===null?'':FREQ4[c.phq9]; p.phq9_manquants=c.phq.manq;
+  p.gad7_score=c.gad.s; p.gad7_label=lGAD(c.gad.s); p.gad7_manquants=c.gad.manq;
+  p.whodas12_score=c.who.s; p.whodas12_pct=Math.round(c.who.s/48*100); p.whodas12_manquants=c.who.manq;
+  p.whodas_h1=$('who_h1').value; p.whodas_h2=$('who_h2').value; p.whodas_h3=$('who_h3').value; p.whodas_h_incoherent=(Number($('who_h2').value||0)+Number($('who_h3').value||0))>30?'oui':'';
+  p.hdrs17_score=c.hdrs.s; p.hdrs17_label=lHDRS(c.hdrs.s); p.hdrs17_items11_16=c.soma; p.hdrs17_hors11_16=c.hdrs.s-c.soma; p.hdrs17_manquants=c.hdrs.manq;
+  p.edc_nb=c.edc; p.edc_duree=$('c_edc_duree').value;
+  p.isi_score=c.isi.s; p.isi_label=lISI(c.isi.s); p.isi_manquants=c.isi.manq;
+  p.qcd_gene_moyenne=c.geneMoy===null?'':c.geneMoy;
+  p.rud_r=val('rud_r'); p.rud_u=val('rud_u'); p.rud_d=val('rud_d'); p.rud_global=val('rud_global');
+  // Items détaillés
+  for(let i=0;i<9;i++) p['phq_'+(i+1)]=val('phq_'+i);
+  for(let i=0;i<7;i++) p['gad_'+(i+1)]=val('gad_'+i);
+  for(let i=0;i<12;i++) p['whodas_s'+(i+1)]=val('who_'+i);
+  for(let i=0;i<17;i++) p['hdrs_'+(i+1)]=val('hdrs_'+i);
+  for(let i=0;i<7;i++) p['isi_'+(i+1)]=val('isi_'+i);
+  itemsEDC.forEach((_,i)=>p['edc_'+(i+1)]=$('edc_'+i).checked?'oui':'');
+  [...qcdIntens,...qcdGene].forEach(([k])=>p[k]=val(k));
+  [...cssrsIdeation,...cssrsComport,...cssrsCompl].forEach(([k])=>{p[k+'_vie']=val(k+'_a'); p[k+'_recent']=val(k+'_b');});
+  cssrsIntens.forEach(([k])=>{p[k+'_vie']=val(k+'_a'); p[k+'_recent']=val(k+'_b');});
+  ['c_nb_ts','c_nb_int','c_nb_av','c_letalite'].forEach(k=>p[k]=$(k).value);
+  ['c_accord','c_relire','c_moyen_letal','c_plan_secu','c_numeros','c_moyen_eloigne','c_info_medecins','c_urgences','c_repli_social','c_repli_agora','c_repli_depr','c_agenda']
+    .forEach(k=>p[k]=$(k).checked?'oui':'');
+  ['c_motif','c_pire_quand','c_intensite','c_comport_notes','c_protection','c_repli_notes','c_sommeil_profil','c_observations',
+   ...champsFonct.map(x=>x[0]),...champsParcours.map(x=>x[0])].forEach(k=>p[k]=$(k).value);
+  return p;
+}
+function etat(t,coul){ $('etat').textContent=t; $('etat').style.color=coul||'inherit'; }
+$('btn-envoyer').addEventListener('click',()=>{
+  if(!$('g_initiales').value){ etat('Renseignez au moins les initiales avant l\'envoi.','#B42318'); return; }
+  if(APPS_SCRIPT_URL.startsWith('A_REMPLACER')){ etat('Adresse Apps Script non configurée : téléchargez la copie JSON.','#B42318'); return; }
+  etat('Envoi en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())})
+   .then(r=>r.json()).then(d=>{ if(d.status==='ok'){ etat('Données envoyées dans le Google Sheet.','#1E7B4A'); modifie=false; } else throw 0; })
+   .catch(()=>etat('Échec de l\'envoi. Téléchargez la copie JSON pour ne rien perdre, puis réessayez.','#B42318'));
+});
+$('btn-json').addEventListener('click',()=>{
+  const p=payload(); const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`ECLAIRE_${p.identifiant}_${p.temps}_${p.date_passation}.json`; a.click(); modifie=false;
+});
+
+// ---------- Passation à distance ----------
+const MODE_PATIENT = new URLSearchParams(location.search).get('mode') === 'patient';
+if (MODE_PATIENT) {
+  document.querySelectorAll('.ident')[0].style.display='none';
+  $('bloc-distance').style.display='none';
+  $('bloc-patient').style.display='grid';
+  document.querySelector('.tabs').style.display='none';
+  document.querySelectorAll('.ecran-seance').forEach(e=>e.style.display='none');
+  document.querySelectorAll('.ecran-distance').forEach(e=>e.style.display='block');
+  $('p-patient').style.borderRadius='8px';
+}
+function itemsPatient(){
+  const c=calc(), p={};
+  for(let i=0;i<9;i++) p['phq_'+(i+1)]=val('phq_'+i);
+  for(let i=0;i<7;i++) p['gad_'+(i+1)]=val('gad_'+i);
+  for(let i=0;i<12;i++) p['whodas_s'+(i+1)]=val('who_'+i);
+  p.whodas_h1=$('who_h1').value; p.whodas_h2=$('who_h2').value; p.whodas_h3=$('who_h3').value;
+  p.phq9_score=c.phq.s; p.phq9_manquants=c.phq.manq; p.gad7_score=c.gad.s; p.gad7_manquants=c.gad.manq;
+  p.whodas12_score=c.who.s; p.whodas12_manquants=c.who.manq;
+  return p;
+}
+function etatP(t,coul){ $('etat-patient').textContent=t; $('etat-patient').style.color=coul||'inherit'; }
+$('btn-envoyer-patient').addEventListener('click',()=>{
+  const code=($('p_code').value||'').trim().toUpperCase();
+  if(code.length<4){ etatP('Merci de saisir le code communiqué par votre psychologue.','#B42318'); return; }
+  const p=itemsPatient(); const manq=p.phq9_manquants+p.gad7_manquants+p.whodas12_manquants;
+  if(manq>0 && !confirm(`${manq} question(s) sans réponse. Envoyer quand même ?`)) return;
+  Object.assign(p,{type:'patient',code,horodatage:new Date().toISOString(),version:VERSION});
+  etatP('Envoi en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)})
+   .then(r=>r.json()).then(d=>{ if(d.status==='ok'){ etatP('Merci, vos réponses ont bien été envoyées à votre psychologue. Vous pouvez fermer cette page.','#1E7B4A'); modifie=false; $('btn-envoyer-patient').disabled=true; } else throw 0; })
+   .catch(()=>etatP('L\'envoi n\'a pas fonctionné. Vérifiez votre connexion et réessayez, ou prévenez votre psychologue.','#B42318'));
+});
+$('btn-generer').addEventListener('click',()=>{
+  const alph='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const a=new Uint32Array(6); crypto.getRandomValues(a);
+  $('g_code').value=[...a].map(x=>alph[x%alph.length]).join('');
+});
+function etatR(t,coul){ $('etat-recup').textContent=t; $('etat-recup').style.color=coul||'inherit'; }
+function cocher(nom,v){ if(v===''||v===null||v===undefined) return; const el=document.querySelector(`input[name="${nom}"][value="${v}"]`); if(el) el.checked=true; }
+$('btn-recuperer').addEventListener('click',()=>{
+  const code=($('g_code').value||'').trim().toUpperCase(), cle=$('g_cle').value;
+  if(!code||!cle){ etatR('Saisissez le code de passation et votre clé.','#B42318'); return; }
+  etatR('Recherche en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',code,cle})})
+   .then(r=>r.json()).then(d=>{
+     if(d.status!=='ok'){ etatR(d.message||'Échec de la récupération.','#B42318'); return; }
+     const x=d.donnees;
+     for(let i=0;i<9;i++) cocher('phq_'+i, String(x['phq_'+(i+1)]));
+     for(let i=0;i<7;i++) cocher('gad_'+i, String(x['gad_'+(i+1)]));
+     for(let i=0;i<12;i++) cocher('who_'+i, String(x['whodas_s'+(i+1)]));
+     ['h1','h2','h3'].forEach(h=>$('who_'+h).value = x['whodas_'+h]===''?'':x['whodas_'+h]);
+     const quand = x.horodatage ? new Date(x.horodatage).toLocaleString('fr-FR') : '?';
+     etatR(`Réponses du patient chargées (envoyées le ${quand}). Vérifiez l'onglet Patient.`,'#1E7B4A');
+     majAlertes(); majScores(); majSynthese();
+   }).catch(()=>etatR('Échec de la connexion au Google Sheet.','#B42318'));
+});
+majScores(); majSynthese();
+</script>
+</body>
+</html>
