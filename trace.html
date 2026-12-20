@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TRACE · Protocole d'évaluation du psychotraumatisme · IPCRA</title>
+<style>
+:root{--bleu:#1F3864;--bleu2:#2E5597;--fond:#F5F7FB;--ligne:#D5DCE8;--alerte:#B42318;--alerteFond:#FEF3F2;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;background:var(--fond);color:#1d2433;font-size:16px;line-height:1.45}
+header{background:var(--bleu);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.ident{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:#4a5568;margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px;border:1px solid var(--ligne);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tab{flex:1;padding:12px;border:1px solid var(--ligne);border-bottom:none;border-radius:8px 8px 0 0;background:#e8edf6;cursor:pointer;font-weight:600;color:var(--bleu);font-size:15px}
+.tab.actif{background:#fff}
+.panneau{display:none;background:#fff;border:1px solid var(--ligne);border-radius:0 0 8px 8px;padding:8px 18px 18px}
+.panneau.actif{display:block}
+h2{color:var(--bleu);font-size:19px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+h3{color:var(--bleu2);font-size:16px;margin:16px 0 6px}
+.consigne{font-size:14px;color:#4a5568;margin:4px 0 10px}
+.item{padding:10px 0;border-bottom:1px solid #eef1f6}
+.item .q{margin-bottom:6px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{border:1px solid var(--ligne);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px;background:#fafbfd;user-select:none}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label:has(input:checked){background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.grille{display:grid;grid-template-columns:1fr 210px 210px;gap:6px 10px;align-items:center}
+.grille .tete{font-weight:600;font-size:13px;color:#4a5568}
+.score{display:inline-block;background:#e8edf6;color:var(--bleu);border-radius:6px;padding:4px 10px;font-weight:600;margin:8px 0}
+.alerte{display:none;background:var(--alerteFond);border:2px solid var(--alerte);color:var(--alerte);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.alerte.visible{display:block}
+.cases label{display:block;margin:4px 0;font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr 1fr}}
+table.synth{width:100%;border-collapse:collapse;margin-top:8px}
+table.synth td,table.synth th{border:1px solid var(--ligne);padding:7px 9px;text-align:left;font-size:14px}
+table.synth th{background:#e8edf6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--bleu);color:#fff}.b2{background:#e8edf6;color:var(--bleu)}
+#etat{margin-top:12px;font-weight:600}
+.note{font-size:12px;color:#6b7280;margin-top:20px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,.actions,#etat,.consigne-ecran,#bloc-distance{display:none}
+ .panneau{display:block!important;border:none;padding:0}
+ .choix label{display:none}
+ .choix label:has(input:checked){display:inline-block;background:#fff!important;color:#000!important;border:2px solid #000;font-weight:700}
+ .choix:not(:has(input:checked))::after{content:"non renseigné";color:#999;font-style:italic;font-size:13px}
+ .cases label:not(:has(input:checked)){display:none}
+ .item{padding:4px 0;break-inside:avoid}
+ textarea{border:none;min-height:0}
+ .alerte.visible{border:2px solid #B42318}}
+
+.choix.des label{padding:6px 7px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>TRACE</h1>
+  <p>Traumatisme : Repérage, Analyse Clinique et Évaluation · IPCRA</p>
+</header>
+<div class="wrap">
+
+<div class="ident" id="bloc-ident">
+  <div><label class="f" for="g_initiales">Initiales du patient</label><input type="text" id="g_initiales" placeholder="ex. G.B."></div>
+  <div><label class="f" for="g_ddn">Date de naissance</label><input type="date" id="g_ddn"></div>
+  <div><label class="f" for="g_date">Date de passation</label><input type="date" id="g_date"></div>
+  <div><label class="f" for="g_temps">Temps de mesure</label><select id="g_temps"><option>T1</option><option>T2</option><option>T3</option><option>T4</option></select></div>
+</div>
+<div class="ident" id="bloc-distance" style="margin-top:10px">
+  <div><label class="f" for="g_code">Code patient : initiales + année de naissance</label><input type="text" id="g_code" placeholder="ex. JD1985" style="text-transform:uppercase"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b2" id="btn-generer" type="button">Générer un code</button></div>
+  <div><label class="f" for="g_cle">Clé clinicien</label><input type="password" id="g_cle" autocomplete="off"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b1" id="btn-recuperer" type="button">Récupérer les réponses du patient</button></div>
+  <div id="etat-recup" style="grid-column:1/-1;font-weight:600"></div>
+</div>
+<div class="ident" id="bloc-patient" style="display:none">
+  <div style="grid-column:1/-1"><p style="margin:0 0 6px">Bonjour. Ce questionnaire prend environ 20 minutes. Répondez seul(e), au calme. Il n'y a pas de bonne ou de mauvaise réponse. Vous pouvez faire une pause à tout moment, mais ne fermez pas la page avant d'avoir envoyé vos réponses.</p></div>
+  <div><label class="f" for="p_ini">Vos initiales (prénom puis nom)</label><input type="text" id="p_ini" maxlength="4" placeholder="ex. JD" style="text-transform:uppercase"></div>
+  <div><label class="f" for="p_annee">Votre année de naissance</label><input type="number" id="p_annee" min="1900" max="2030" placeholder="ex. 1985"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab actif" data-p="patient">Questionnaires du patient</button>
+  <button class="tab" data-p="clinicien">Évaluation clinicien</button>
+  <button class="tab" data-p="synthese">Synthèse et envoi</button>
+</div>
+
+<!-- PATIENT -->
+<section class="panneau actif" id="p-patient">
+  <h2>L'événement</h2>
+  <p class="consigne">Les questions qui suivent portent sur une expérience vraiment stressante que vous avez vécue. Pensez à celle qui vous pèse le plus aujourd'hui. Vous n'êtes pas obligé(e) de la décrire : quelques mots suffisent, ou rien du tout.</p>
+  <label class="f" for="pe_evenement">En quelques mots, si vous le souhaitez</label><input type="text" id="pe_evenement">
+  <div class="item"><div class="q">Il y a combien de temps ?</div><div class="choix" data-nom="pe_delai" data-vals="Moins d'un mois,1 à 6 mois,6 à 12 mois,Plus d'un an,Événements répétés ou sur une longue période"></div></div>
+
+  <h2>Ce que vous ressentez depuis (dernier mois)</h2>
+  <p class="consigne">Voici une liste de problèmes que les gens éprouvent parfois suite à une expérience vraiment stressante. Dans le dernier mois, dans quelle mesure avez-vous été affecté(e) par :</p>
+  <div id="pcl"></div>
+
+  <h2>Les 7 derniers jours</h2>
+  <p class="consigne">Voici une liste de difficultés que les gens éprouvent parfois à la suite d'un événement stressant. Indiquez à quel point vous avez été bouleversé(e) par chacune de ces difficultés au cours des 7 derniers jours, en ce qui concerne l'événement.</p>
+  <div id="ies"></div>
+
+  <h2>Expériences de la vie quotidienne</h2>
+  <p class="consigne">Ces questions portent sur des expériences que vous pouvez avoir dans votre vie quotidienne, en dehors des moments où vous seriez sous l'influence d'alcool ou de drogues. Indiquez le pourcentage du temps où cela vous arrive, de 0 % (jamais) à 100 % (tout le temps).</p>
+  <div id="des"></div>
+
+  <p class="consigne ecran-seance" style="margin-top:16px">Merci. Vous pouvez rendre la tablette ou l'ordinateur à votre psychologue.</p>
+  <p class="consigne ecran-distance" style="display:none;margin-top:16px">Ces questions peuvent raviver des souvenirs difficiles. Si vous vous sentez en danger ou avez des idées de mort, appelez le 3114 (24 h/24, gratuit) ou le 15.</p>
+  <div class="actions ecran-distance" style="display:none"><button class="b b1" id="btn-envoyer-patient" type="button">Envoyer mes réponses</button></div>
+  <div id="etat-patient" class="ecran-distance" style="display:none;margin-top:10px;font-weight:600"></div>
+</section>
+
+<!-- CLINICIEN -->
+<section class="panneau" id="p-clinicien">
+  <h2>1. Cadre</h2>
+  <div class="cases"><label><input type="checkbox" id="c_accord"> Accord du patient pour la transmission des résultats</label></div>
+  <label class="f" for="c_motif">Motif de l'évaluation</label><input type="text" id="c_motif">
+
+  <h2>2. Événement(s)</h2>
+  <label class="f">Nature de l'événement de référence</label>
+  <div class="choix" data-nom="ev_type" data-vals="Violence physique,Violence sexuelle,Accident,Catastrophe,Mort violente ou soudaine d'un proche,Maladie ou soins vécus comme menaçants,Exposition professionnelle,Maltraitance ou négligence dans l'enfance,Autre"></div>
+  <label class="f" style="margin-top:10px">Mode d'exposition</label>
+  <div class="choix" data-nom="ev_expo" data-vals="Directe,Témoin,Apprise (proche),Répétée (professionnelle)"></div>
+  <div class="deux" style="margin-top:10px">
+    <div><label class="f" for="ev_date">Date ou période</label><input type="text" id="ev_date"></div>
+    <div><label class="f">Critère A (DSM-5) rempli</label><div class="choix" data-nom="ev_critA" data-vals="Oui,Non,À préciser"></div></div>
+  </div>
+  <div class="cases" style="margin-top:8px">
+    <label><input type="checkbox" id="ev_multiples"> Événements multiples ou répétés</label>
+    <label><input type="checkbox" id="ev_precoces"> Événements précoces (enfance)</label>
+    <label><input type="checkbox" id="ev_interpers"> Traumatisme interpersonnel</label>
+  </div>
+  <label class="f" for="ev_notes" style="margin-top:8px">Description clinique</label><textarea id="ev_notes"></textarea>
+
+  <h2>3. Critères du TSPT (d'après la PCL-5)</h2>
+  <p class="consigne">Calcul automatique à partir des réponses du patient : un item compte comme présent s'il est coté 2 (modérément) ou plus.</p>
+  <div id="criteres"></div>
+
+  <h2>4. Signes de TSPT complexe (repérage clinique)</h2>
+  <p class="consigne">Domaines des perturbations de l'organisation du soi (CIM-11). Repérage clinique, non normé ; à approfondir avec la SIDES ou l'ITDST (versions papier).</p>
+  <div class="cases">
+    <label><input type="checkbox" id="cx_emotion"> Dysrégulation émotionnelle (réactivité intense, engourdissement, difficulté à se calmer)</label>
+    <label><input type="checkbox" id="cx_soi"> Image de soi négative (sentiment d'être diminué, sans valeur, honte, culpabilité)</label>
+    <label><input type="checkbox" id="cx_relation"> Difficultés relationnelles durables (évitement, sentiment de distance, méfiance)</label>
+  </div>
+  <label class="f" for="cx_notes">Notes</label><textarea id="cx_notes"></textarea>
+
+  <h2>5. Dissociation</h2>
+  <div id="s_dissoc"></div>
+  <label class="f" for="di_notes">Observations (absences, dépersonnalisation en séance, fenêtre de tolérance)</label><textarea id="di_notes"></textarea>
+
+  <h2>6. Ligne de temps</h2>
+  <div class="cases"><label><input type="checkbox" id="lt_faite"> Ligne de temps remplie par le patient et relue ensemble</label>
+  <label><input type="checkbox" id="lt_recent"> Éléments plus récents à traiter avant le matériel ancien</label></div>
+  <label class="f" for="lt_notes">Repères principaux</label><textarea id="lt_notes"></textarea>
+
+  <h2>7. Sécurité</h2>
+  <div class="cases">
+    <label><input type="checkbox" id="sec_ideation"> Idées suicidaires repérées (compléter avec la C-SSRS du protocole ÉCLAIRE)</label>
+    <label><input type="checkbox" id="sec_conduites"> Conduites à risque ou auto-agressives (PCL-5, item 16)</label>
+    <label><input type="checkbox" id="sec_toxiques"> Consommation d'alcool ou de toxiques à visée d'apaisement</label>
+  </div>
+
+  <h2>8. Observations et orientation</h2>
+  <textarea id="c_observations" style="min-height:90px" placeholder="Présentation, contact, contre-transfert..."></textarea>
+  <label class="f" for="c_orientation" style="margin-top:8px">Orientation thérapeutique envisagée</label><textarea id="c_orientation" placeholder="ex. stabilisation, ligne de temps, EMDR, TCC centrée sur le trauma..."></textarea>
+</section>
+
+<!-- SYNTHESE -->
+<section class="panneau" id="p-synthese">
+  <h2>Synthèse des scores</h2>
+  <table class="synth"><thead><tr><th>Outil</th><th>Score</th><th>Lecture</th></tr></thead><tbody id="synth"></tbody></table>
+  <div class="actions">
+    <button class="b b1" id="btn-envoyer">Envoyer vers le Google Sheet</button>
+    <button class="b b2" id="btn-json">Télécharger une copie (JSON)</button>
+    <button class="b b2" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+  <div id="etat"></div>
+  <p class="note">Outils : PCL-5 (Weathers et al., National Center for PTSD ; Blevins et al., 2015), traduction française N. Desbiendras ; cotation par critères et seuil de 33 d'après la fiche du Réseau Prévention Main IdF. IES-R, version française (Weiss & Marmar, 1997, à vérifier) ; seuils indicatifs de la version utilisée : plus de 22 moins d'un mois après l'événement, plus de 36 au-delà. DES (Bernstein & Putnam, 1986) ; seuil de 25 conseillé par Boon et Draijer ; DES-T calculé sur les items 3, 5, 7, 8, 12, 13, 22 et 27 (à vérifier). Les scores orientent l'évaluation clinique et ne posent pas de diagnostic.</p>
+</section>
+</div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBAuFUlpc1FhfbejNQMGGecRRoHyEPrUcls60V-E2q8on0RaBs-d2Tw9SnBDjKMNuC/exec';
+const VERSION = 'TRACE v1.1';
+const OUTIL = 'TRACE';
+const itemsPCL = ["Des souvenirs répétés, pénibles et involontaires de l'expérience stressante ?", "Des rêves répétés et pénibles de l'expérience stressante ?", "Se sentir ou agir soudainement comme si vous viviez à nouveau l'expérience stressante ?", "Se sentir mal quand quelque chose vous rappelle l'événement ?", "Avoir de fortes réactions physiques lorsque quelque chose vous rappelle l'événement (accélération cardiaque, difficulté respiratoire, sudation) ?", "Essayer d'éviter les souvenirs, pensées, et sentiments liés à l'événement ?", "Essayer d'éviter les personnes et les choses qui vous rappellent l'expérience stressante (lieux, personnes, activités, objets) ?", "Des difficultés à vous rappeler des parties importantes de l'événement ?", "Des croyances négatives sur vous-même, les autres, le monde (des croyances comme : je suis mauvais, j'ai quelque chose qui cloche, je ne peux avoir confiance en personne, le monde est dangereux) ?", "Vous blâmer ou blâmer quelqu'un d'autre pour l'événement ou ce qui s'est produit ensuite ?", "Avoir des sentiments négatifs intenses tels que peur, horreur, colère, culpabilité, ou honte ?", "Perdre de l'intérêt pour des activités que vous aimiez auparavant ?", "Vous sentir distant ou coupé des autres ?", "Avoir du mal à éprouver des sentiments positifs (par exemple être incapable de ressentir de la joie ou de l'amour envers vos proches) ?", "Comportement irritable, explosions de colère, ou agir agressivement ?", "Prendre des risques inconsidérés ou encore avoir des conduites qui pourraient vous mettre en danger ?", "Être en état de « super-alerte », hyper vigilant ou sur vos gardes ?", "Sursauter facilement ?", "Avoir du mal à vous concentrer ?", "Avoir du mal à trouver le sommeil ou à rester endormi ?"];
+const itemsIES = ["Tout rappel de l'événement ravivait mes sentiments face à l'événement", "Je me réveillais la nuit", "Différentes choses m'y faisaient penser", "Je me sentais irritable et en colère", "Quand j'y repensais ou qu'on me le rappelait, j'évitais de me laisser bouleverser", "Sans le vouloir, j'y repensais", "J'ai eu l'impression que l'événement n'était jamais arrivé ou n'était pas réel", "Je me suis tenu(e) loin de ce qui m'y faisait penser", "Des images de l'événement surgissaient dans ma tête", "J'étais nerveux (nerveuse) et je sursautais facilement", "J'essayais de ne pas y penser", "J'étais conscient(e) d'avoir encore beaucoup d'émotions à propos de l'événement, mais je n'y ai pas fait face", "Mes sentiments à propos de l'événement étaient comme figés", "Je me sentais et je réagissais comme si j'étais encore dans l'événement", "J'avais du mal à m'endormir", "J'ai ressenti des vagues de sentiments intenses à propos de l'événement", "J'ai essayé de l'effacer de ma mémoire", "J'avais du mal à me concentrer", "Ce qui me rappelait l'événement me causait des réactions physiques telles que des sueurs, des difficultés à respirer, des nausées ou des palpitations", "J'ai rêvé à l'événement", "J'étais aux aguets et sur mes gardes", "J'ai essayé de ne pas en parler"];
+const itemsDES = ["Certaines personnes font l'expérience alors qu'elles conduisent ou séjournent dans une voiture (ou dans le métro ou le bus) de soudainement réaliser qu'elles ne se souviennent pas de ce qui est arrivé pendant tout ou partie du trajet.", "Parfois certaines personnes qui sont en train d'écouter quelqu'un parler, réalisent soudain qu'elles n'ont pas entendu tout ou partie de ce qui vient d'être dit.", "Certaines personnes font l'expérience de se trouver dans un lieu et de n'avoir aucune idée sur la façon dont elles sont arrivées là.", "Certaines personnes font l'expérience de se trouver vêtues d'habits qu'elles ne se souviennent pas avoir mis.", "Certaines personnes font l'expérience de trouver des objets nouveaux dans leurs affaires sans se rappeler les avoir achetés.", "Il arrive à certaines personnes d'être abordées par des gens qu'elles-mêmes ne reconnaissent pas. Ces inconnus les appellent par un nom qu'elles ne pensent pas être le leur ou affirment les connaître.", "Certaines personnes ont parfois la sensation de se trouver à côté d'elles-mêmes ou de se voir elles-mêmes faire quelque chose, et de fait, elles se voient comme si elles regardaient une autre personne.", "On dit parfois à certaines personnes qu'elles ne reconnaissent pas des amis ou des membres de leur famille.", "Certaines personnes s'aperçoivent qu'elles n'ont pas de souvenir sur des événements importants de leur vie (par exemple, cérémonies de mariage ou de remise d'un diplôme).", "Certaines personnes font l'expérience d'être accusées de mentir alors qu'elles pensent ne pas avoir menti.", "Certaines personnes font l'expérience de se regarder dans un miroir et de ne pas s'y reconnaître.", "Certaines personnes font parfois l'expérience de ressentir comme irréels d'autres gens, des objets, et le monde autour d'elles.", "Certaines personnes ont parfois l'impression que leur corps ne leur appartient pas.", "Certaines personnes font l'expérience de se souvenir parfois d'un événement passé de manière si vive qu'elles ressentent les choses comme si elles étaient en train de revivre cet événement.", "Certaines personnes font l'expérience de ne pas être sûres si les choses dont elles se souviennent être arrivées sont réellement arrivées ou si elles les ont juste rêvées.", "Certaines personnes font l'expérience d'être dans un lieu familier mais de le trouver étrange et inhabituel.", "Certaines personnes constatent que, lorsqu'elles sont en train de regarder la télévision ou un film, elles sont tellement absorbées par l'histoire qu'elles n'ont pas conscience des autres événements qui se produisent autour d'elles.", "Certaines personnes constatent parfois qu'elles deviennent si impliquées dans une pensée imaginaire ou dans une rêverie qu'elles les ressentent comme si c'était réellement en train de leur arriver.", "Certaines personnes constatent qu'elles sont parfois capables de ne pas prêter attention à la douleur.", "Il arrive à certaines personnes de rester le regard perdu dans le vide, sans penser à rien et sans avoir conscience du temps qui passe.", "Parfois certaines personnes se rendent compte que quand elles sont seules, elles se parlent à haute voix.", "Il arrive à certaines personnes de réagir d'une manière tellement différente dans une situation comparée à une autre situation, qu'elles se ressentent presque comme si elles étaient deux personnes différentes.", "Certaines personnes constatent parfois que dans certaines situations, elles sont capables de faire avec une spontanéité et une aisance étonnantes des choses qui seraient habituellement difficiles pour elles (par exemple sports, travail, situations sociales).", "Certaines personnes constatent que parfois elles ne peuvent se souvenir si elles ont fait quelque chose ou si elles ont juste pensé qu'elles allaient faire cette chose (par exemple, ne pas savoir si elles ont posté une lettre ou si elles ont juste pensé la poster).", "Il arrive à certaines personnes de ne pas se rappeler avoir fait quelque chose alors qu'elles trouvent la preuve qu'elles ont fait cette chose.", "Certaines personnes trouvent parfois des écrits, des dessins ou des notes dans leurs affaires qu'elles ont dû faire mais qu'elles ne se souviennent pas avoir faits.", "Certaines personnes constatent qu'elles entendent des voix dans leur tête qui leur disent de faire des choses ou qui commentent des choses qu'elles font.", "Certaines personnes ont parfois la sensation de regarder le monde à travers un brouillard de telle sorte que les gens et les objets apparaissent lointains ou indistincts."];
+const PCL5 = ['Pas du tout','Un peu','Modérément','Beaucoup','Extrêmement'];
+const IES5 = ['Pas du tout','Un peu','Moyennement','Passablement','Extrêmement'];
+const DESV = ['0','10','20','30','40','50','60','70','80','90','100'];
+const IES_INTR=[1,2,3,6,9,14,16,20], IES_EVIT=[5,7,8,11,12,13,17,22], IES_HYPER=[4,10,15,18,19,21];
+const DES_T=[3,5,7,8,12,13,22,27];
+const CRIT=[['B','Intrusion',[1,2,3,4,5],1],['C','Évitement',[6,7],1],['D','Altérations négatives des cognitions et de l\'humeur',[8,9,10,11,12,13,14],2],['E','Altérations de l\'éveil et de la réactivité',[15,16,17,18,19,20],2]];
+
+const $=id=>document.getElementById(id);
+function radios(nom,labels,vals){ return '<div class="choix'+(labels.length>6?' des':'')+'">'+labels.map((l,i)=>`<label><input type="radio" name="${nom}" value="${vals?vals[i]:i}">${l}</label>`).join('')+'</div>'; }
+$('pcl').innerHTML=itemsPCL.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('pcl_'+i,PCL5)}</div>`).join('');
+$('ies').innerHTML=itemsIES.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('ies_'+i,IES5)}</div>`).join('');
+$('des').innerHTML=itemsDES.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('des_'+i,DESV.map(v=>v+' %'),DESV)}</div>`).join('');
+document.querySelectorAll('.choix[data-nom]').forEach(el=>{const v=el.dataset.vals.split(','); el.outerHTML=radios(el.dataset.nom,v,v);});
+$('g_date').valueAsDate=new Date();
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('actif',x===b));
+  document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+b.dataset.p));
+  maj(); window.scrollTo(0,0);}));
+
+function val(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:'';}
+function num(n){const v=val(n);return v===''?null:Number(v);}
+function calc(){
+  const it=(p,n)=>[...Array(n).keys()].map(i=>num(p+'_'+i));
+  const pcl=it('pcl',20), ies=it('ies',22), des=it('des',28);
+  const sum=a=>a.reduce((s,x)=>s+(x||0),0), manq=a=>a.filter(x=>x===null).length;
+  const sub=(a,idx)=>{const v=idx.map(i=>a[i-1]).filter(x=>x!==null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*100)/100:null;};
+  const crit=CRIT.map(([k,lab,idx,min])=>{const n=idx.filter(i=>(pcl[i-1]||0)>=2).length;return {k,lab,n,min,ok:n>=min,tot:idx.length};});
+  const desAns=des.filter(x=>x!==null), desT=DES_T.map(i=>des[i-1]).filter(x=>x!==null);
+  return {pcl:{s:sum(pcl),m:manq(pcl)},ies:{s:sum(ies),m:manq(ies),intr:sub(ies,IES_INTR),evit:sub(ies,IES_EVIT),hyper:sub(ies,IES_HYPER)},
+    des:{moy:desAns.length?Math.round(sum(desAns)/desAns.length*10)/10:null,m:manq(des),t:desT.length?Math.round(desT.reduce((s,x)=>s+x,0)/desT.length*10)/10:null},crit,pcl16:pcl[15]};
+}
+const txtM=m=>m?` (${m} manquant${m>1?'s':''})`:'';
+function lectPCL(c){ if(c.pcl.m===20) return 'non renseigné'; const tous=c.crit.every(x=>x.ok); return (c.pcl.s>=33?'Au-dessus du seuil de 33':'Sous le seuil de 33')+(tous?' ; critères B, C, D et E remplis':' ; critères incomplets'); }
+function lectIES(c){ if(c.ies.m===22) return 'non renseigné'; const d=val('pe_delai'); const recent=d==="Moins d'un mois"; const seuil=recent?22:36; return (c.ies.s>seuil?`Au-dessus du seuil indicatif de ${seuil}`:`Sous le seuil indicatif de ${seuil}`)+(recent?' (événement de moins d\'un mois)':'')+` ; moyennes : intrusion ${c.ies.intr??'?'}, évitement ${c.ies.evit??'?'}, hyperactivation ${c.ies.hyper??'?'} (sur 4)`; }
+function lectDES(c){ if(c.des.moy===null) return 'non renseigné'; return (c.des.moy>=25?'Au-dessus du seuil de 25 : évaluation dissociative approfondie conseillée (ITDST)':'Sous le seuil de 25')+` ; DES-T : ${c.des.t??'?'}`; }
+function maj(){
+  const c=calc();
+  $('criteres').innerHTML='<table class="synth"><thead><tr><th>Critère</th><th>Items à 2 ou plus</th><th>Requis</th><th>Statut</th></tr></thead><tbody>'+
+    c.crit.map(x=>`<tr><td>${x.k}. ${x.lab}</td><td>${x.n} / ${x.tot}</td><td>${x.min}</td><td>${x.ok?'Rempli':'Non rempli'}</td></tr>`).join('')+
+    `<tr><td>A. Exposition à un événement traumatique</td><td colspan="2">évaluation clinique</td><td>${val('ev_critA')||'non renseigné'}</td></tr></tbody></table>`+
+    `<p class="score">${c.crit.every(x=>x.ok)&&val('ev_critA')==='Oui'?'TSPT probable selon la PCL-5 (à confirmer cliniquement)':'Profil ne remplissant pas, à ce stade, tous les critères'}</p>`;
+  $('s_dissoc').innerHTML=`<span class="score">DES : ${c.des.moy??'non renseigné'} / 100${txtM(c.des.m)}</span> <span class="score">DES-T : ${c.des.t??'?'}</span>`;
+  const rows=[['PCL-5',`${c.pcl.s} / 80${txtM(c.pcl.m)}`,lectPCL(c)],['IES-R',`${c.ies.s} / 88${txtM(c.ies.m)}`,lectIES(c)],['DES',`${c.des.moy??'?'} / 100${txtM(c.des.m)}`,lectDES(c)],
+    ['Critères PCL-5',c.crit.map(x=>x.k+(x.ok?' oui':' non')).join(' · '),`Critère A : ${val('ev_critA')||'non renseigné'}`],
+    ['TSPT complexe (repérage)',['cx_emotion','cx_soi','cx_relation'].filter(k=>$(k).checked).length+' / 3 domaines','Repérage clinique, non normé'],
+    ['Événement',val('ev_type')||'non renseigné',`${val('ev_expo')||''} ${$('ev_date').value?'· '+$('ev_date').value:''} · délai déclaré : ${val('pe_delai')||'?'}`]];
+  $('synth').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+document.addEventListener('change',maj); document.addEventListener('input',maj);
+let modifie=false; document.addEventListener('change',()=>{modifie=true;});
+window.addEventListener('beforeunload',e=>{if(modifie){e.preventDefault();e.returnValue='';}});
+
+function itemsPatient(){
+  const c=calc(), p={};
+  for(let i=0;i<20;i++) p['pcl_'+(i+1)]=val('pcl_'+i);
+  for(let i=0;i<22;i++) p['ies_'+(i+1)]=val('ies_'+i);
+  for(let i=0;i<28;i++) p['des_'+(i+1)]=val('des_'+i);
+  p.pe_evenement=$('pe_evenement').value; p.pe_delai=val('pe_delai');
+  p.pcl5_score=c.pcl.s; p.pcl5_manquants=c.pcl.m; p.iesr_score=c.ies.s; p.iesr_manquants=c.ies.m; p.des_moyenne=c.des.moy??''; p.des_manquants=c.des.m;
+  return p;
+}
+function genererIdentifiant(){const ini=($('g_initiales').value||'').toUpperCase().replace(/[^A-Z]/g,'');const d=$('g_ddn').value||'';let code='';if(d){const [a,m,j]=d.split('-');code=`${j}${m}${a.slice(2)}`;}return `${ini}${code}`||'—';}
+function payload(){
+  const c=calc(), p=itemsPatient();
+  Object.assign(p,{outil:OUTIL,horodatage:new Date().toISOString(),version:VERSION,identifiant:genererIdentifiant(),code:($('g_code').value||'').trim().toUpperCase(),temps:$('g_temps').value,date_passation:$('g_date').value,
+    iesr_intrusion:c.ies.intr??'',iesr_evitement:c.ies.evit??'',iesr_hyperactivation:c.ies.hyper??'',des_t:c.des.t??''});
+  c.crit.forEach(x=>{p['critere_'+x.k]=x.ok?'oui':'non';});
+  ['ev_type','ev_expo','ev_critA'].forEach(k=>p[k]=val(k));
+  ['c_accord','ev_multiples','ev_precoces','ev_interpers','cx_emotion','cx_soi','cx_relation','lt_faite','lt_recent','sec_ideation','sec_conduites','sec_toxiques'].forEach(k=>p[k]=$(k).checked?'oui':'');
+  ['c_motif','ev_date','ev_notes','cx_notes','di_notes','lt_notes','c_observations','c_orientation'].forEach(k=>p[k]=$(k).value);
+  return p;
+}
+function etat(t,c){$('etat').textContent=t;$('etat').style.color=c||'inherit';}
+$('btn-envoyer').addEventListener('click',()=>{
+  if(!$('g_initiales').value){etat('Renseignez au moins les initiales avant l\'envoi.','#B42318');return;}
+  etat('Envoi en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())})
+   .then(r=>r.json()).then(d=>{if(d.status==='ok'){etat('Données envoyées dans le Google Sheet.','#1E7B4A');modifie=false;}else throw 0;})
+   .catch(()=>etat('Échec de l\'envoi. Téléchargez la copie JSON pour ne rien perdre.','#B42318'));
+});
+$('btn-json').addEventListener('click',()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=`TRACE_${p.identifiant}_${p.temps}_${p.date_passation}.json`;a.click();modifie=false;});
+
+// Passation à distance
+const MODE_PATIENT=new URLSearchParams(location.search).get('mode')==='patient';
+if(MODE_PATIENT){ $('bloc-ident').style.display='none'; $('bloc-distance').style.display='none'; $('bloc-patient').style.display='grid';
+  document.querySelector('.tabs').style.display='none'; document.querySelectorAll('.ecran-seance').forEach(e=>e.style.display='none');
+  document.querySelectorAll('.ecran-distance').forEach(e=>e.style.display='block'); $('p-patient').style.borderRadius='8px'; }
+function etatP(t,c){$('etat-patient').textContent=t;$('etat-patient').style.color=c||'inherit';}
+$('btn-envoyer-patient').addEventListener('click',()=>{
+  const ini=($('p_ini').value||'').toUpperCase().replace(/[^A-Z]/g,''), an=String($('p_annee').value||'').trim();
+  if(ini.length<2||!/^(19|20)\d\d$/.test(an)){etatP('Merci d\'indiquer vos initiales et votre année de naissance (4 chiffres).','#B42318');return;}
+  const code=ini+an;
+  const p=itemsPatient(); const m=p.pcl5_manquants+p.iesr_manquants+p.des_manquants;
+  if(m>0 && !confirm(`${m} question(s) sans réponse. Envoyer quand même ?`)) return;
+  Object.assign(p,{type:'patient',outil:OUTIL,code,horodatage:new Date().toISOString(),version:VERSION});
+  etatP('Envoi en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)})
+   .then(r=>r.json()).then(d=>{if(d.status==='ok'){etatP('Merci, vos réponses ont bien été envoyées à votre psychologue. Vous pouvez fermer cette page.','#1E7B4A');modifie=false;$('btn-envoyer-patient').disabled=true;}else throw 0;})
+   .catch(()=>etatP('L\'envoi n\'a pas fonctionné. Vérifiez votre connexion et réessayez, ou prévenez votre psychologue.','#B42318'));
+});
+$('btn-generer').addEventListener('click',()=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=new Uint32Array(6);crypto.getRandomValues(a);$('g_code').value=[...a].map(x=>al[x%al.length]).join('');});
+function etatR(t,c){$('etat-recup').textContent=t;$('etat-recup').style.color=c||'inherit';}
+function cocher(n,v){if(v===''||v===null||v===undefined)return;const el=document.querySelector(`input[name="${n}"][value="${v}"]`);if(el)el.checked=true;}
+$('btn-recuperer').addEventListener('click',()=>{
+  const code=($('g_code').value||'').trim().toUpperCase(), cle=$('g_cle').value;
+  if(!code||!cle){etatR('Saisissez le code de passation et votre clé.','#B42318');return;}
+  etatR('Recherche en cours…');
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',code,cle})})
+   .then(r=>r.json()).then(d=>{
+     if(d.status!=='ok'){etatR(d.message||'Échec de la récupération.','#B42318');return;}
+     const x=d.donnees;
+     if(x.outil && x.outil!==OUTIL){etatR(`Ce code correspond à une passation ${x.outil}, pas TRACE.`,'#B42318');return;}
+     for(let i=0;i<20;i++) cocher('pcl_'+i,String(x['pcl_'+(i+1)]));
+     for(let i=0;i<22;i++) cocher('ies_'+i,String(x['ies_'+(i+1)]));
+     for(let i=0;i<28;i++) cocher('des_'+i,String(x['des_'+(i+1)]));
+     $('pe_evenement').value=x.pe_evenement||''; cocher('pe_delai',x.pe_delai);
+     etatR(`Réponses du patient chargées (envoyées le ${x.horodatage?new Date(x.horodatage).toLocaleString('fr-FR'):'?'}).`,'#1E7B4A'); maj();
+   }).catch(()=>etatR('Échec de la connexion au Google Sheet.','#B42318'));
+});
+maj();
+</script>
+</body>
+</html>
