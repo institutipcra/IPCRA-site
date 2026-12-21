@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Outils · IPCRA</title>
+<style>
+:root{--bleu:#1F3864;--bleu2:#2E5597;--fond:#F5F7FB;--ligne:#D5DCE8;--alerte:#B42318;--alerteFond:#FEF3F2;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;background:var(--fond);color:#1d2433;font-size:16px;line-height:1.45}
+header{background:var(--bleu);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.ident{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:#4a5568;margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px;border:1px solid var(--ligne);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tab{flex:1;padding:12px;border:1px solid var(--ligne);border-bottom:none;border-radius:8px 8px 0 0;background:#e8edf6;cursor:pointer;font-weight:600;color:var(--bleu);font-size:15px}
+.tab.actif{background:#fff}
+.panneau{display:none;background:#fff;border:1px solid var(--ligne);border-radius:0 0 8px 8px;padding:8px 18px 18px}
+.panneau.actif{display:block}
+h2{color:var(--bleu);font-size:19px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+h3{color:var(--bleu2);font-size:16px;margin:16px 0 6px}
+.consigne{font-size:14px;color:#4a5568;margin:4px 0 10px}
+.item{padding:10px 0;border-bottom:1px solid #eef1f6}
+.item .q{margin-bottom:6px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{border:1px solid var(--ligne);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px;background:#fafbfd;user-select:none}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label:has(input:checked){background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.grille{display:grid;grid-template-columns:1fr 210px 210px;gap:6px 10px;align-items:center}
+.grille .tete{font-weight:600;font-size:13px;color:#4a5568}
+.score{display:inline-block;background:#e8edf6;color:var(--bleu);border-radius:6px;padding:4px 10px;font-weight:600;margin:8px 0}
+.alerte{display:none;background:var(--alerteFond);border:2px solid var(--alerte);color:var(--alerte);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.alerte.visible{display:block}
+.cases label{display:block;margin:4px 0;font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr 1fr}}
+table.synth{width:100%;border-collapse:collapse;margin-top:8px}
+table.synth td,table.synth th{border:1px solid var(--ligne);padding:7px 9px;text-align:left;font-size:14px}
+table.synth th{background:#e8edf6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--bleu);color:#fff}.b2{background:#e8edf6;color:var(--bleu)}
+#etat{margin-top:12px;font-weight:600}
+.note{font-size:12px;color:#6b7280;margin-top:20px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,.actions,#etat,.consigne-ecran,#bloc-distance{display:none}
+ .panneau{display:block!important;border:none;padding:0}
+ .choix label{display:none}
+ .choix label:has(input:checked){display:inline-block;background:#fff!important;color:#000!important;border:2px solid #000;font-weight:700}
+ .choix:not(:has(input:checked))::after{content:"non renseigné";color:#999;font-style:italic;font-size:13px}
+ .cases label:not(:has(input:checked)){display:none}
+ .item{padding:4px 0;break-inside:avoid}
+ textarea{border:none;min-height:0}
+ .alerte.visible{border:2px solid #B42318}}
+
+.choix.des label{padding:6px 7px;font-size:13px}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:8px;align-items:stretch}
+.carte{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid #d9dee8;border-radius:10px;padding:14px}
+.carte .titre{font-weight:700;font-size:17px;text-decoration:none;color:inherit}
+.carte .titre:hover{text-decoration:underline}
+.carte .desc{font-size:14px;color:#4a5568;margin-top:4px}
+.liens{margin-top:auto !important;padding-top:10px;display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.liens .b{font-size:13px;padding:5px 9px;text-decoration:none}
+</style></head><body>
+<header><h1>Outils IPCRA</h1><p>Applications d'évaluation et de recherche en ligne · chaque outil s'ouvre dans un nouvel onglet</p></header>
+<div class="wrap">
+<h2>Évaluation clinique de l'adulte</h2><div class="grille"><div class="carte"><a class="titre" href="eclaire.html" target="_blank">ÉCLAIRE</a><div class="desc">Dépression, anxiété, fonctionnement, risque suicidaire (PHQ-9, GAD-7, WHODAS, C-SSRS, HDRS)</div><div class="liens"><a class="b b2" href="eclaire.html?mode=patient" target="_blank">Version patient</a><button class="b b2 copier" data-url="https://institutipcra.github.io/IPCRA-site/eclaire.html?mode=patient">Copier le lien patient</button></div></div><div class="carte"><a class="titre" href="trace.html" target="_blank">TRACE</a><div class="desc">Psychotraumatisme (PCL-5, IES-R, DES, TSPT complexe)</div><div class="liens"><a class="b b2" href="trace.html?mode=patient" target="_blank">Version patient</a><button class="b b2 copier" data-url="https://institutipcra.github.io/IPCRA-site/trace.html?mode=patient">Copier le lien patient</button></div></div><div class="carte"><a class="titre" href="focal.html" target="_blank">FOCAL</a><div class="desc">TDAH de l'adulte (ASRS v1.1, ASRS-5, résultats de la DIVA-5)</div><div class="liens"><a class="b b2" href="focal.html?mode=patient" target="_blank">Version patient</a><button class="b b2 copier" data-url="https://institutipcra.github.io/IPCRA-site/focal.html?mode=patient">Copier le lien patient</button></div></div><div class="carte"><a class="titre" href="regard.html" target="_blank">REGARD</a><div class="desc">Anxiété sociale (SIPS, situations, critères)</div><div class="liens"><a class="b b2" href="regard.html?mode=patient" target="_blank">Version patient</a><button class="b b2 copier" data-url="https://institutipcra.github.io/IPCRA-site/regard.html?mode=patient">Copier le lien patient</button></div></div><div class="carte"><a class="titre" href="schemas_app_ipcra_v2_3.html" target="_blank">Schémas</a><div class="desc">Schémas et modes (YSQ, SMI)</div></div><div class="carte"><a class="titre" href="evaluation-burnout.html" target="_blank">Souffrance au travail</a><div class="desc">Souffrances et plaisirs au travail, burnout</div></div></div><h2>Enfance et adolescence</h2><div class="grille"><div class="carte"><a class="titre" href="conners-trs28.html" target="_blank">Conners TRS-28, saisie</a><div class="desc">Questionnaire enseignant</div></div><div class="carte"><a class="titre" href="conners-dashboard-supervision.html" target="_blank">Conners TRS-28, tableau de bord</a><div class="desc">Synthèse pour la supervision</div></div></div><h2>Supervision institutionnelle</h2><div class="grille"><div class="carte"><a class="titre" href="GD-ORIONv2.html" target="_blank">GD-ORION v2</a><div class="desc">Superposition des évaluateurs, DITEP Massip</div></div><div class="carte"><a class="titre" href="RECAP-ORIONv3.html" target="_blank">RECAP-ORION v3</a><div class="desc">Auto-évaluation professionnelle, DITEP Massip</div></div><div class="carte"><a class="titre" href="adapei974-fh.html" target="_blank">GD Foyer d'hébergement</a><div class="desc">ADAPEI 974</div></div><div class="carte"><a class="titre" href="adapei974-fv.html" target="_blank">GD Foyer de vie</a><div class="desc">ADAPEI 974</div></div><div class="carte"><a class="titre" href="recap-adapei.html" target="_blank">RECAP V2.0</a><div class="desc">ADAPEI 974</div></div></div><h2>Recherche</h2><div class="grille"><div class="carte"><a class="titre" href="ABILITY_app.html" target="_blank">ABILITY, passation des échelles</a><div class="desc">Application de l'étude</div></div><div class="carte"><a class="titre" href="AAQ_ABILITY.html" target="_blank">AAQ-II</a><div class="desc">Flexibilité psychologique, ABILITY</div></div><div class="carte"><a class="titre" href="PANAS_ABILITY.html" target="_blank">PANAS</a><div class="desc">Affects positifs et négatifs, ABILITY</div></div><div class="carte"><a class="titre" href="SDI_SR_ABILITY.html" target="_blank">SDI-SR</a><div class="desc">Inventaire d'autodétermination, ABILITY</div></div><div class="carte"><a class="titre" href="ability-participation.html" target="_blank">ABILITY, participer à l'étude</a><div class="desc">Page d'information des participants</div></div><div class="carte"><a class="titre" href="RECAP-enquete.html" target="_blank">RECAP, enquête</a><div class="desc">Enquête de validation psychométrique</div></div></div><h2>Site de l'IPCRA</h2><div class="grille"><div class="carte"><a class="titre" href="index.html" target="_blank">Accueil du site</a><div class="desc"></div></div><div class="carte"><a class="titre" href="IPCRA_publications.html" target="_blank">Publications</a><div class="desc"></div></div></div>
+<p class="note" id="msg"></p>
+</div>
+<script>
+document.querySelectorAll('.copier').forEach(b=>b.addEventListener('click',()=>{
+ navigator.clipboard.writeText(b.dataset.url).then(()=>{const t=b.textContent;b.textContent='Lien copié';setTimeout(()=>b.textContent=t,1500);})
+ .catch(()=>{document.getElementById('msg').textContent='Copie impossible, lien : '+b.dataset.url;});}));
+</script></body></html>
