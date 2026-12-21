@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>REGARD · Évaluation de l'anxiété sociale · IPCRA</title>
+<style>
+:root{--bleu:#1F3864;--bleu2:#2E5597;--fond:#F5F7FB;--ligne:#D5DCE8;--alerte:#B42318;--alerteFond:#FEF3F2;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;background:var(--fond);color:#1d2433;font-size:16px;line-height:1.45}
+header{background:var(--bleu);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.ident{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:#4a5568;margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px;border:1px solid var(--ligne);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tab{flex:1;padding:12px;border:1px solid var(--ligne);border-bottom:none;border-radius:8px 8px 0 0;background:#e8edf6;cursor:pointer;font-weight:600;color:var(--bleu);font-size:15px}
+.tab.actif{background:#fff}
+.panneau{display:none;background:#fff;border:1px solid var(--ligne);border-radius:0 0 8px 8px;padding:8px 18px 18px}
+.panneau.actif{display:block}
+h2{color:var(--bleu);font-size:19px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+h3{color:var(--bleu2);font-size:16px;margin:16px 0 6px}
+.consigne{font-size:14px;color:#4a5568;margin:4px 0 10px}
+.item{padding:10px 0;border-bottom:1px solid #eef1f6}
+.item .q{margin-bottom:6px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{border:1px solid var(--ligne);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px;background:#fafbfd;user-select:none}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label:has(input:checked){background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.grille{display:grid;grid-template-columns:1fr 210px 210px;gap:6px 10px;align-items:center}
+.grille .tete{font-weight:600;font-size:13px;color:#4a5568}
+.score{display:inline-block;background:#e8edf6;color:var(--bleu);border-radius:6px;padding:4px 10px;font-weight:600;margin:8px 0}
+.alerte{display:none;background:var(--alerteFond);border:2px solid var(--alerte);color:var(--alerte);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.alerte.visible{display:block}
+.cases label{display:block;margin:4px 0;font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr 1fr}}
+table.synth{width:100%;border-collapse:collapse;margin-top:8px}
+table.synth td,table.synth th{border:1px solid var(--ligne);padding:7px 9px;text-align:left;font-size:14px}
+table.synth th{background:#e8edf6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--bleu);color:#fff}.b2{background:#e8edf6;color:var(--bleu)}
+#etat{margin-top:12px;font-weight:600}
+.note{font-size:12px;color:#6b7280;margin-top:20px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,.actions,#etat,.consigne-ecran,#bloc-distance{display:none}
+ .panneau{display:block!important;border:none;padding:0}
+ .choix label{display:none}
+ .choix label:has(input:checked){display:inline-block;background:#fff!important;color:#000!important;border:2px solid #000;font-weight:700}
+ .choix:not(:has(input:checked))::after{content:"non renseigné";color:#999;font-style:italic;font-size:13px}
+ .cases label:not(:has(input:checked)){display:none}
+ .item{padding:4px 0;break-inside:avoid}
+ textarea{border:none;min-height:0}
+ .alerte.visible{border:2px solid #B42318}}
+
+.choix.des label{padding:6px 7px;font-size:13px}
+
+.grille4{display:grid;grid-template-columns:1fr 110px 110px;gap:6px 10px;align-items:center}
+.grille4 .tete{font-weight:600;font-size:13px;color:#4a5568}
+.grille4 input[type=checkbox]{width:20px;height:20px}
+.sec{background:#e8edf6;font-weight:600;padding:6px 8px;border-radius:6px;grid-column:1/-1;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>REGARD</h1>
+  <p>Évaluation de première intention de l'anxiété sociale (phobie sociale) chez l'adulte · IPCRA</p>
+</header>
+<div class="wrap">
+<div class="ident" id="bloc-ident">
+  <div><label class="f" for="g_initiales">Initiales du patient</label><input type="text" id="g_initiales"></div>
+  <div><label class="f" for="g_ddn">Date de naissance</label><input type="date" id="g_ddn"></div>
+  <div><label class="f" for="g_date">Date de passation</label><input type="date" id="g_date"></div>
+  <div><label class="f" for="g_temps">Temps de mesure</label><select id="g_temps"><option>T1</option><option>T2</option><option>T3</option></select></div>
+</div>
+<div class="ident" id="bloc-distance" style="margin-top:10px">
+  <div><label class="f" for="g_code">Code patient : initiales + année de naissance</label><input type="text" id="g_code" placeholder="ex. JD1985" style="text-transform:uppercase"></div>
+  <div><label class="f" for="g_cle">Clé clinicien</label><input type="password" id="g_cle" autocomplete="off"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b1" id="btn-recuperer" type="button">Récupérer les réponses du patient</button></div>
+  <div id="etat-recup" style="grid-column:1/-1;font-weight:600"></div>
+</div>
+<div class="ident" id="bloc-patient" style="display:none">
+  <div style="grid-column:1/-1"><p style="margin:0 0 6px">Bonjour. Ce questionnaire prend environ 5 minutes. Il n'y a pas de bonne ou de mauvaise réponse.</p></div>
+  <div><label class="f" for="p_ini">Vos initiales (prénom puis nom)</label><input type="text" id="p_ini" maxlength="4" placeholder="ex. JD" style="text-transform:uppercase"></div>
+  <div><label class="f" for="p_annee">Votre année de naissance</label><input type="number" id="p_annee" min="1900" max="2030" placeholder="ex. 1985"></div>
+</div>
+<div class="tabs">
+  <button class="tab actif" data-p="patient">Questionnaire du patient</button>
+  <button class="tab" data-p="clinicien">Évaluation clinicien</button>
+  <button class="tab" data-p="synthese">Synthèse et envoi</button>
+</div>
+
+<section class="panneau actif" id="p-patient">
+  <h2>Questionnaire</h2>
+  <p class="consigne">Pour chacune des phrases suivantes, indiquez dans quelle mesure elle vous correspond, de 0 (pas du tout) à 4 (extrêmement).</p>
+  <div id="sips"></div>
+  <p class="consigne ecran-seance" style="margin-top:16px">Merci. Vous pouvez rendre la tablette ou l'ordinateur à votre psychologue.</p>
+  <div class="actions ecran-distance" style="display:none"><button class="b b1" id="btn-envoyer-patient" type="button">Envoyer mes réponses</button></div>
+  <div id="etat-patient" class="ecran-distance" style="display:none;margin-top:10px;font-weight:600"></div>
+</section>
+
+<section class="panneau" id="p-clinicien">
+  <h2>1. Cadre</h2>
+  <div class="cases"><label><input type="checkbox" id="c_accord"> Accord du patient pour la transmission des résultats</label></div>
+  <label class="f" for="c_motif">Motif, qui adresse</label><input type="text" id="c_motif">
+  <label class="f" for="c_plainte" style="margin-top:8px">Plainte actuelle, dans les mots du patient</label><textarea id="c_plainte"></textarea>
+
+  <h2>2. Situations redoutées</h2>
+  <p class="consigne">Pour chaque situation explorée : peur (0 à 3) et évitement (0 à 3), 0 absent, 1 léger, 2 marqué, 3 sévère.</p>
+  <div id="situations"></div>
+  <label class="f" for="c_sit_autre">Autres situations, situation la plus redoutée</label><textarea id="c_sit_autre"></textarea>
+
+  <h2>3. Critères diagnostiques (DSM-5, libellés abrégés)</h2>
+  <div class="cases" id="criteres"></div>
+  <label class="f" style="margin-top:8px">Spécification</label>
+  <div class="choix" data-nom="c_specif" data-vals="Généralisée à la plupart des situations sociales,Limitée aux situations de performance,Non précisée"></div>
+  <label class="f" style="margin-top:8px">Âge de début approximatif</label><input type="text" id="c_debut">
+
+  <h2>4. Mécanismes de maintien</h2>
+  <div class="cases" id="maintien"></div>
+  <label class="f" for="c_maintien_notes">Précisions (pensées anticipatoires, rumination après coup, comportements de sécurité observés)</label><textarea id="c_maintien_notes"></textarea>
+
+  <h2>5. Retentissement</h2>
+  <div class="cases" id="domaines"></div>
+
+  <h2>6. Diagnostics différentiels et comorbidités</h2>
+  <div class="cases" id="diff"></div>
+  <label class="f" for="c_diff_notes">Précisions</label><textarea id="c_diff_notes"></textarea>
+
+  <h2>7. Autre échelle passée sur papier (facultatif)</h2>
+  <div class="deux"><div><label class="f" for="c_autre_nom">Nom de l'échelle</label><input type="text" id="c_autre_nom" placeholder="ex. LSAS"></div><div><label class="f" for="c_autre_score">Score</label><input type="text" id="c_autre_score"></div></div>
+
+  <h2>8. Observations et conclusion</h2>
+  <textarea id="c_observations" style="min-height:90px"></textarea>
+  <label class="f" style="margin-top:8px">Conclusion de première intention</label>
+  <div class="choix" data-nom="c_conclusion" data-vals="Anxiété sociale cliniquement significative,Anxiété sociale infraclinique,Tableau mieux expliqué par un autre trouble,À compléter"></div>
+  <label class="f" for="c_orientation" style="margin-top:8px">Orientation, propositions</label><textarea id="c_orientation" placeholder="ex. TCC de l'anxiété sociale, groupe d'affirmation de soi, avis psychiatrique..."></textarea>
+</section>
+
+<section class="panneau" id="p-synthese">
+  <h2>Synthèse</h2>
+  <table class="synth"><thead><tr><th>Domaine</th><th>Résultat</th><th>Lecture</th></tr></thead><tbody id="synth"></tbody></table>
+  <div class="actions">
+    <button class="b b1" id="btn-envoyer">Envoyer vers le Google Sheet</button>
+    <button class="b b2" id="btn-json">Télécharger une copie (JSON)</button>
+    <button class="b b2" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+  <div id="etat"></div>
+  <p class="note">SIPS : Social Interaction Phobia Scale (Carleton et al., 2009), 14 items, version française de Duranceau, Peluso, Collimore, Asmundson et Carleton (Revue canadienne des sciences du comportement, 2014, 46(3), 406-413). Sous-échelles : anxiété d'interaction sociale (items 1 à 5, 0 à 20), peur de l'évaluation manifeste (items 6, 7, 8, 10, 13, 14, 0 à 24), peur d'attirer l'attention (items 9, 11, 12, 0 à 12). Seuil clinique de 21 sur 56, établi sur la version anglaise (Carleton et al., 2009). Les seuils orientent ; ils ne posent pas de diagnostic.</p>
+</section>
+</div>
+<script>
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxBAuFUlpc1FhfbejNQMGGecRRoHyEPrUcls60V-E2q8on0RaBs-d2Tw9SnBDjKMNuC/exec', VERSION='REGARD v1.0', OUTIL='REGARD';
+const itemsSIPS=["Dans un contexte social, je me sens mal à l'aise.", "J'ai de la difficulté à parler à d'autres personnes.", "J'ai peur de ne pas savoir quoi dire dans des situations sociales.", "Je suis nerveux quand je suis avec des gens que je ne connais pas bien.", "Je deviens tendu dans un groupe.", "Je deviens nerveux quand je pense que les gens me regardent lorsque je marche dans la rue.", "Je me sens embarrassé si je dois entrer dans une salle où d'autres sont déjà assis.", "Si je devais m'asseoir en face d'autres personnes dans un autobus ou un train, je deviendrais tendu.", "J'ai peur que les gens trouvent mon comportement bizarre.", "Si je devais porter un plateau à travers une cafétéria pleine de monde, je deviendrais tendu.", "J'ai peur de perdre le contrôle de moi-même devant d'autres personnes.", "J'ai peur de faire quelque chose qui va attirer l'attention des autres.", "Dans un ascenseur, je deviens tendu si les gens me regardent.", "Si je suis dans une file d'attente, je me sens très en vue."];
+const ECH=['0 · Pas du tout','1 · Un peu','2 · Modérément','3 · Beaucoup','4 · Extrêmement'];
+const SIA=[1,2,3,4,5], FOE=[6,7,8,10,13,14], FAA=[9,11,12];
+const SIT=['Parler en public, faire un exposé','Participer à une réunion, prendre la parole en groupe','Engager ou entretenir une conversation','Rencontrer des inconnus, soirées','Parler à une personne d\'autorité','Manger, boire ou écrire devant les autres','Être observé en travaillant','Téléphoner, laisser un message','Exprimer un désaccord, refuser','Entretien d\'embauche, situation d\'examen','Relations amoureuses, rendez-vous','Utiliser des toilettes publiques','Entrer dans une pièce où d\'autres sont déjà là','Démarches administratives, commerces'];
+const CRIT=['A. Peur ou anxiété marquée dans une ou plusieurs situations sociales où la personne est exposée au regard d\'autrui','B. Crainte d\'agir ou de montrer des signes d\'anxiété qui seront évalués négativement','C. Les situations sociales provoquent presque toujours la peur ou l\'anxiété','D. Situations évitées ou endurées avec une peur intense','E. Peur disproportionnée par rapport à la menace réelle et au contexte','F. Durée de 6 mois ou plus','G. Détresse ou altération significative du fonctionnement','H. Non attribuable à une substance ou à une affection médicale','I. Non mieux expliqué par un autre trouble mental','J. Si affection médicale (bégaiement, obésité, défiguration...), peur sans rapport ou excessive'];
+const MAINT=['Anticipation anxieuse avant les situations','Rumination après coup (« post-mortem »)','Comportements de sécurité (rester en retrait, préparer ses phrases, éviter le regard...)','Attention centrée sur soi, image de soi négative','Signes physiques redoutés (rougissement, tremblement, transpiration)','Usage d\'alcool ou de substances pour faire face','Évitement par les écrans ou le télétravail'];
+const DOM=['Travail ou études','Vie sociale, amitiés','Vie affective et sexuelle','Famille','Démarches et vie quotidienne','Estime de soi'];
+const DIFF=['Trouble dépressif','Trouble panique, agoraphobie','Anxiété généralisée','Personnalité évitante','Trouble du spectre de l\'autisme','Peur d\'une dysmorphie corporelle','Trouble psychotique ou méfiance','Addiction, consommation de substances','TDAH','Psychotraumatisme, harcèlement passé','Timidité non pathologique','Cause somatique (bégaiement, affection visible...)'];
+
+const $=id=>document.getElementById(id);
+function radios(n,labels,vals){return '<div class="choix">'+labels.map((l,i)=>`<label><input type="radio" name="${n}" value="${vals?vals[i]:i}">${l}</label>`).join('')+'</div>';}
+$('sips').innerHTML=itemsSIPS.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('sips_'+i,ECH)}</div>`).join('');
+$('situations').innerHTML='<table class="synth"><thead><tr><th>Situation</th><th>Peur</th><th>Évitement</th></tr></thead><tbody>'+SIT.map((t,i)=>`<tr><td>${t}</td><td>${radios('peur_'+i,['0','1','2','3'])}</td><td>${radios('evit_'+i,['0','1','2','3'])}</td></tr>`).join('')+'</tbody></table>';
+$('criteres').innerHTML=CRIT.map((t,i)=>`<label><input type="checkbox" id="crit_${i}"> ${t}</label>`).join('');
+$('maintien').innerHTML=MAINT.map((t,i)=>`<label><input type="checkbox" id="maint_${i}"> ${t}</label>`).join('');
+$('domaines').innerHTML=DOM.map((t,i)=>`<label><input type="checkbox" id="dom_${i}"> ${t}</label>`).join('');
+$('diff').innerHTML=DIFF.map((t,i)=>`<label><input type="checkbox" id="diff_${i}"> ${t}</label>`).join('');
+document.querySelectorAll('.choix[data-nom]').forEach(el=>{const v=el.dataset.vals.split(',');el.outerHTML=radios(el.dataset.nom,v,v);});
+$('g_date').valueAsDate=new Date();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('actif',x===b));document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+b.dataset.p));maj();window.scrollTo(0,0);}));
+function val(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:'';}
+function num(n){const v=val(n);return v===''?null:Number(v);}
+const coches=(p,L)=>L.filter((_,i)=>$(p+i).checked);
+function calc(){const s=[...Array(14).keys()].map(i=>num('sips_'+i));const sum=L=>L.reduce((a,k)=>a+(s[k-1]||0),0);
+  const peur=SIT.map((_,i)=>num('peur_'+i)),evit=SIT.map((_,i)=>num('evit_'+i));
+  return {s,m:s.filter(x=>x===null).length,total:s.reduce((a,x)=>a+(x||0),0),sia:sum(SIA),foe:sum(FOE),faa:sum(FAA),
+   nPeur:peur.filter(x=>x>=2).length,nEvit:evit.filter(x=>x>=2).length,crit:CRIT.filter((_,i)=>$('crit_'+i).checked).length};}
+const txtM=m=>m?` (${m} manquant${m>1?'s':''})`:'';
+function maj(){const c=calc(),vide=c.m===14;
+ const rows=[
+  ['SIPS, score total',`${c.total} / 56${txtM(c.m)}`,vide?'non renseigné':(c.total>=21?'Au-dessus du seuil clinique de 21':'Sous le seuil clinique de 21')],
+  ['Anxiété d\'interaction sociale',`${c.sia} / 20`,''],
+  ['Peur de l\'évaluation manifeste',`${c.foe} / 24`,''],
+  ['Peur d\'attirer l\'attention',`${c.faa} / 12`,''],
+  ['Situations',`peur marquée ou sévère : ${c.nPeur} ; évitement marqué ou sévère : ${c.nEvit}`,SIT.filter((_,i)=>num('peur_'+i)>=2||num('evit_'+i)>=2).join(', ')||''],
+  ['Critères DSM-5 retenus',`${c.crit} / 10`,c.crit===10?'Tous les critères retenus':''],
+  ['Spécification',val('c_specif')||'non renseignée',''],
+  ['Mécanismes de maintien',coches('maint_',MAINT).length+' repéré(s)',coches('maint_',MAINT).join(', ')],
+  ['Retentissement',coches('dom_',DOM).length+' domaine(s)',coches('dom_',DOM).join(', ')],
+  ['Diagnostics différentiels',coches('diff_',DIFF).length+' repéré(s)',coches('diff_',DIFF).join(', ')||'aucun coché'],
+  ['Autre échelle',$('c_autre_nom').value||'—',$('c_autre_score').value],
+  ['Conclusion',val('c_conclusion')||'non renseignée','']];
+ $('synth').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');}
+document.addEventListener('change',maj);document.addEventListener('input',maj);
+let modifie=false;document.addEventListener('change',()=>{modifie=true;});
+window.addEventListener('beforeunload',e=>{if(modifie){e.preventDefault();e.returnValue='';}});
+function itemsPatient(){const c=calc(),p={};for(let i=0;i<14;i++)p['sips_'+(i+1)]=val('sips_'+i);Object.assign(p,{sips_total:c.total,sips_sia:c.sia,sips_foe:c.foe,sips_faa:c.faa,sips_manquants:c.m});return p;}
+function genId(){const ini=($('g_initiales').value||'').toUpperCase().replace(/[^A-Z]/g,'');const d=$('g_ddn').value||'';let x='';if(d){const [a,m,j]=d.split('-');x=`${j}${m}${a.slice(2)}`;}return `${ini}${x}`||'—';}
+function payload(){const p=itemsPatient();
+ Object.assign(p,{outil:OUTIL,horodatage:new Date().toISOString(),version:VERSION,identifiant:genId(),code:($('g_code').value||'').trim().toUpperCase(),temps:$('g_temps').value,date_passation:$('g_date').value,c_specif:val('c_specif'),c_conclusion:val('c_conclusion')});
+ SIT.forEach((t,i)=>{p['peur_'+(i+1)]=val('peur_'+i);p['evit_'+(i+1)]=val('evit_'+i);});
+ CRIT.forEach((t,i)=>p['crit_'+'ABCDEFGHIJ'[i]]=$('crit_'+i).checked?'oui':'');
+ MAINT.forEach((t,i)=>p['maint_'+(i+1)]=$('maint_'+i).checked?'oui':'');DOM.forEach((t,i)=>p['ret_'+(i+1)]=$('dom_'+i).checked?'oui':'');DIFF.forEach((t,i)=>p['diff_'+(i+1)]=$('diff_'+i).checked?'oui':'');
+ p.c_accord=$('c_accord').checked?'oui':'';
+ ['c_motif','c_plainte','c_sit_autre','c_debut','c_maintien_notes','c_diff_notes','c_autre_nom','c_autre_score','c_observations','c_orientation'].forEach(k=>p[k]=$(k).value);return p;}
+function etat(t,c){$('etat').textContent=t;$('etat').style.color=c||'inherit';}
+$('btn-envoyer').addEventListener('click',()=>{if(!$('g_initiales').value){etat('Renseignez au moins les initiales avant l\'envoi.','#B42318');return;}etat('Envoi en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())}).then(r=>r.json()).then(d=>{if(d.status==='ok'){etat('Données envoyées dans le Google Sheet.','#1E7B4A');modifie=false;}else throw 0;}).catch(()=>etat('Échec de l\'envoi. Téléchargez la copie JSON pour ne rien perdre.','#B42318'));});
+$('btn-json').addEventListener('click',()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=`REGARD_${p.identifiant}_${p.temps}_${p.date_passation}.json`;a.click();modifie=false;});
+const MODE_PATIENT=new URLSearchParams(location.search).get('mode')==='patient';
+if(MODE_PATIENT){$('bloc-ident').style.display='none';$('bloc-distance').style.display='none';$('bloc-patient').style.display='grid';document.querySelector('.tabs').style.display='none';document.querySelectorAll('.ecran-seance').forEach(e=>e.style.display='none');document.querySelectorAll('.ecran-distance').forEach(e=>e.style.display='block');$('p-patient').style.borderRadius='8px';}
+function etatP(t,c){$('etat-patient').textContent=t;$('etat-patient').style.color=c||'inherit';}
+$('btn-envoyer-patient').addEventListener('click',()=>{const ini=($('p_ini').value||'').toUpperCase().replace(/[^A-Z]/g,''),an=String($('p_annee').value||'').trim();
+ if(ini.length<2||!/^(19|20)\d\d$/.test(an)){etatP('Merci d\'indiquer vos initiales et votre année de naissance (4 chiffres).','#B42318');return;}
+ const p=itemsPatient();const m=p.sips_manquants;if(m>0&&!confirm(`${m} question(s) sans réponse. Envoyer quand même ?`))return;
+ Object.assign(p,{type:'patient',outil:OUTIL,code:ini+an,horodatage:new Date().toISOString(),version:VERSION});etatP('Envoi en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).then(r=>r.json()).then(d=>{if(d.status==='ok'){etatP('Merci, vos réponses ont bien été envoyées à votre psychologue. Vous pouvez fermer cette page.','#1E7B4A');modifie=false;$('btn-envoyer-patient').disabled=true;}else throw 0;}).catch(()=>etatP('L\'envoi n\'a pas fonctionné. Vérifiez votre connexion et réessayez, ou prévenez votre psychologue.','#B42318'));});
+function etatR(t,c){$('etat-recup').textContent=t;$('etat-recup').style.color=c||'inherit';}
+function cocher(n,v){if(v===''||v===null||v===undefined)return;const el=document.querySelector(`input[name="${n}"][value="${v}"]`);if(el)el.checked=true;}
+$('btn-recuperer').addEventListener('click',()=>{const code=($('g_code').value||'').trim().toUpperCase(),cle=$('g_cle').value;if(!code||!cle){etatR('Saisissez le code et votre clé.','#B42318');return;}etatR('Recherche en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',outil:OUTIL,code,cle})}).then(r=>r.json()).then(d=>{
+  if(d.status!=='ok'){etatR(d.message||'Échec de la récupération.','#B42318');return;}const x=d.donnees;
+  if(x.outil&&x.outil!==OUTIL){etatR(`Ce code correspond à une passation ${x.outil}, pas REGARD.`,'#B42318');return;}
+  for(let i=0;i<14;i++)cocher('sips_'+i,String(x['sips_'+(i+1)]));
+  etatR(`Réponses du patient chargées (envoyées le ${x.horodatage?new Date(x.horodatage).toLocaleString('fr-FR'):'?'}).`,'#1E7B4A');maj();}).catch(()=>etatR('Échec de la connexion au Google Sheet.','#B42318'));});
+maj();
+</script>
+</body>
+</html>

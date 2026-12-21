@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FOCAL · Évaluation du TDAH de l'adulte · IPCRA</title>
+<style>
+:root{--bleu:#1F3864;--bleu2:#2E5597;--fond:#F5F7FB;--ligne:#D5DCE8;--alerte:#B42318;--alerteFond:#FEF3F2;--ok:#1E7B4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;background:var(--fond);color:#1d2433;font-size:16px;line-height:1.45}
+header{background:var(--bleu);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px;letter-spacing:.5px}
+header p{margin:4px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.ident{background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:#4a5568;margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:8px;border:1px solid var(--ligne);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tab{flex:1;padding:12px;border:1px solid var(--ligne);border-bottom:none;border-radius:8px 8px 0 0;background:#e8edf6;cursor:pointer;font-weight:600;color:var(--bleu);font-size:15px}
+.tab.actif{background:#fff}
+.panneau{display:none;background:#fff;border:1px solid var(--ligne);border-radius:0 0 8px 8px;padding:8px 18px 18px}
+.panneau.actif{display:block}
+h2{color:var(--bleu);font-size:19px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+h3{color:var(--bleu2);font-size:16px;margin:16px 0 6px}
+.consigne{font-size:14px;color:#4a5568;margin:4px 0 10px}
+.item{padding:10px 0;border-bottom:1px solid #eef1f6}
+.item .q{margin-bottom:6px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{border:1px solid var(--ligne);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:14px;background:#fafbfd;user-select:none}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label:has(input:checked){background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.grille{display:grid;grid-template-columns:1fr 210px 210px;gap:6px 10px;align-items:center}
+.grille .tete{font-weight:600;font-size:13px;color:#4a5568}
+.score{display:inline-block;background:#e8edf6;color:var(--bleu);border-radius:6px;padding:4px 10px;font-weight:600;margin:8px 0}
+.alerte{display:none;background:var(--alerteFond);border:2px solid var(--alerte);color:var(--alerte);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600}
+.alerte.visible{display:block}
+.cases label{display:block;margin:4px 0;font-size:15px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr 1fr}}
+table.synth{width:100%;border-collapse:collapse;margin-top:8px}
+table.synth td,table.synth th{border:1px solid var(--ligne);padding:7px 9px;text-align:left;font-size:14px}
+table.synth th{background:#e8edf6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--bleu);color:#fff}.b2{background:#e8edf6;color:var(--bleu)}
+#etat{margin-top:12px;font-weight:600}
+.note{font-size:12px;color:#6b7280;margin-top:20px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,.actions,#etat,.consigne-ecran,#bloc-distance{display:none}
+ .panneau{display:block!important;border:none;padding:0}
+ .choix label{display:none}
+ .choix label:has(input:checked){display:inline-block;background:#fff!important;color:#000!important;border:2px solid #000;font-weight:700}
+ .choix:not(:has(input:checked))::after{content:"non renseigné";color:#999;font-style:italic;font-size:13px}
+ .cases label:not(:has(input:checked)){display:none}
+ .item{padding:4px 0;break-inside:avoid}
+ textarea{border:none;min-height:0}
+ .alerte.visible{border:2px solid #B42318}}
+
+.choix.des label{padding:6px 7px;font-size:13px}
+
+.grille4{display:grid;grid-template-columns:1fr 110px 110px;gap:6px 10px;align-items:center}
+.grille4 .tete{font-weight:600;font-size:13px;color:#4a5568}
+.grille4 input[type=checkbox]{width:20px;height:20px}
+.sec{background:#e8edf6;font-weight:600;padding:6px 8px;border-radius:6px;grid-column:1/-1;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FOCAL</h1>
+  <p>Fonctionnement, Organisation, Concentration et Attention chez L'adulte · évaluation de première intention du TDAH · IPCRA</p>
+</header>
+<div class="wrap">
+
+<div class="ident" id="bloc-ident">
+  <div><label class="f" for="g_initiales">Initiales du patient</label><input type="text" id="g_initiales"></div>
+  <div><label class="f" for="g_ddn">Date de naissance</label><input type="date" id="g_ddn"></div>
+  <div><label class="f" for="g_date">Date de passation</label><input type="date" id="g_date"></div>
+  <div><label class="f" for="g_temps">Temps de mesure</label><select id="g_temps"><option>T1</option><option>T2</option><option>T3</option></select></div>
+</div>
+<div class="ident" id="bloc-distance" style="margin-top:10px">
+  <div><label class="f" for="g_code">Code patient : initiales + année de naissance</label><input type="text" id="g_code" placeholder="ex. JD1985" style="text-transform:uppercase"></div>
+  <div><label class="f" for="g_cle">Clé clinicien</label><input type="password" id="g_cle" autocomplete="off"></div>
+  <div style="display:flex;align-items:flex-end"><button class="b b1" id="btn-recuperer" type="button">Récupérer les réponses du patient</button></div>
+  <div id="etat-recup" style="grid-column:1/-1;font-weight:600"></div>
+</div>
+<div class="ident" id="bloc-patient" style="display:none">
+  <div style="grid-column:1/-1"><p style="margin:0 0 6px">Bonjour. Ce questionnaire prend environ 10 minutes. Répondez en pensant à ce que vous avez ressenti et à la manière dont vous vous êtes comporté(e) au cours des 6 derniers mois. Il n'y a pas de bonne ou de mauvaise réponse.</p></div>
+  <div><label class="f" for="p_ini">Vos initiales (prénom puis nom)</label><input type="text" id="p_ini" maxlength="4" placeholder="ex. JD" style="text-transform:uppercase"></div>
+  <div><label class="f" for="p_annee">Votre année de naissance</label><input type="number" id="p_annee" min="1900" max="2030" placeholder="ex. 1985"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab actif" data-p="patient">Questionnaires du patient</button>
+  <button class="tab" data-p="clinicien">Évaluation clinicien</button>
+  <button class="tab" data-p="synthese">Synthèse et envoi</button>
+</div>
+
+<section class="panneau actif" id="p-patient">
+  <h2>Questionnaire 1</h2>
+  <p class="consigne">Pour chacune des questions suivantes, choisissez la réponse qui décrit le mieux ce que vous avez ressenti et comment vous vous êtes comporté(e) au cours des 6 derniers mois.</p>
+  <div id="asrs"></div>
+  <h2>Questionnaire 2</h2>
+  <p class="consigne">Ces quelques questions sont proches des précédentes, mais pas identiques. Répondez-y en pensant, là encore, aux 6 derniers mois.</p>
+  <div id="asrs5"></div>
+  <p class="consigne ecran-seance" style="margin-top:16px">Merci. Vous pouvez rendre la tablette ou l'ordinateur à votre psychologue.</p>
+  <div class="actions ecran-distance" style="display:none"><button class="b b1" id="btn-envoyer-patient" type="button">Envoyer mes réponses</button></div>
+  <div id="etat-patient" class="ecran-distance" style="display:none;margin-top:10px;font-weight:600"></div>
+</section>
+
+<section class="panneau" id="p-clinicien">
+  <h2>1. Cadre</h2>
+  <div class="cases"><label><input type="checkbox" id="c_accord"> Accord du patient pour la transmission des résultats</label></div>
+  <label class="f" for="c_motif">Motif, qui adresse</label><input type="text" id="c_motif">
+  <label class="f" for="c_plainte" style="margin-top:8px">Plainte actuelle, dans les mots du patient</label><textarea id="c_plainte"></textarea>
+
+  <h2>2. Résultats de la DIVA-5 (entretien sur papier)</h2>
+  <p class="consigne">Cocher chaque critère retenu à l'issue de l'entretien, à l'âge adulte et dans l'enfance. Numérotation de la DIVA-5 (A1 à A9, H/I1 à H/I9) ; libellés abrégés. Seuils DSM-5 : au moins 5 sur 9 à l'âge adulte, au moins 6 sur 9 dans l'enfance ; retentissement dans au moins deux domaines.</p>
+  <div class="grille4" id="diva"></div>
+  <div id="s_diva" style="margin-top:10px"></div>
+  <h3>Âge de début et contextes</h3>
+  <div class="deux">
+    <div><label class="f">Plusieurs symptômes présents avant 12 ans</label><div class="choix" data-nom="dv_debut" data-vals="Oui,Non,Incertain"></div></div>
+    <div><label class="f" for="dv_age">Âge de début approximatif</label><input type="text" id="dv_age"></div>
+  </div>
+  <div class="deux" style="margin-top:8px">
+    <div><label class="f">Retentissement à l'âge adulte</label><div class="cases" id="dom_adulte"></div></div>
+    <div><label class="f">Retentissement dans l'enfance</label><div class="cases" id="dom_enfance"></div></div>
+  </div>
+  <label class="f">Sources d'information complémentaires</label>
+  <div class="cases"><label><input type="checkbox" id="src_parent"> Parent ou membre de la famille</label><label><input type="checkbox" id="src_conjoint"> Conjoint ou proche</label><label><input type="checkbox" id="src_bulletins"> Bulletins scolaires ou documents anciens</label></div>
+
+  <h2>3. Diagnostics différentiels et comorbidités</h2>
+  <p class="consigne">À explorer avant de retenir l'hypothèse d'un TDAH : ces troubles peuvent produire ou majorer des difficultés attentionnelles.</p>
+  <div class="cases" id="diff"></div>
+  <label class="f" for="c_diff_notes">Précisions</label><textarea id="c_diff_notes"></textarea>
+
+  <h2>4. Observations et conclusion</h2>
+  <textarea id="c_observations" style="min-height:90px" placeholder="Présentation, déroulement de l'entretien, cohérence entre questionnaires et entretien..."></textarea>
+  <label class="f" style="margin-top:8px">Conclusion de première intention</label>
+  <div class="choix" data-nom="c_conclusion" data-vals="Hypothèse de TDAH à confirmer par un spécialiste,Hypothèse peu probable,Tableau mieux expliqué par un autre trouble,À compléter"></div>
+  <label class="f" for="c_orientation" style="margin-top:8px">Orientation</label><textarea id="c_orientation" placeholder="ex. psychiatre ou centre spécialisé TDAH adulte, bilan neuropsychologique..."></textarea>
+</section>
+
+<section class="panneau" id="p-synthese">
+  <h2>Synthèse</h2>
+  <table class="synth"><thead><tr><th>Outil</th><th>Résultat</th><th>Lecture</th></tr></thead><tbody id="synth"></tbody></table>
+  <div class="actions">
+    <button class="b b1" id="btn-envoyer">Envoyer vers le Google Sheet</button>
+    <button class="b b2" id="btn-json">Télécharger une copie (JSON)</button>
+    <button class="b b2" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+  <div id="etat"></div>
+  <p class="note">ASRS v1.1 (© 2003 Organisation mondiale de la Santé ; traduction française M. Lafleur, 2006). Méthodes de cotation de la version française : Caci, Didier et Wynchank (L'Encéphale, 2023). ASRS-5 : version française et seuil de 13/24 d'après Baggio et al. (2020). DIVA-5 : entretien semi-structuré, passé sur papier ; seuls les résultats sont saisis ici. Les seuils orientent ; le diagnostic relève du médecin spécialiste.</p>
+</section>
+</div>
+<script>
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxBAuFUlpc1FhfbejNQMGGecRRoHyEPrUcls60V-E2q8on0RaBs-d2Tw9SnBDjKMNuC/exec', VERSION='FOCAL v1.0', OUTIL='FOCAL';
+const itemsASRS=["À quelle fréquence vous arrive-t-il d'avoir des difficultés à finaliser les derniers détails d'un projet une fois que les parties les plus stimulantes ont été faites ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à mettre les choses en ordre lorsque vous devez faire quelque chose qui demande de l'organisation ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à vous rappeler vos rendez-vous ou vos obligations ?", "Lorsque vous devez faire quelque chose qui demande beaucoup de réflexion, à quelle fréquence vous arrive-t-il d'éviter de le faire ou de le remettre à plus tard ?", "À quelle fréquence vous arrive-t-il de remuer ou de tortiller les mains ou les pieds lorsque vous devez rester assis pendant une période prolongée ?", "À quelle fréquence vous arrive-t-il de vous sentir excessivement actif et contraint de faire quelque chose, comme si vous étiez entraîné malgré vous par un moteur ?", "À quelle fréquence vous arrive-t-il de faire des fautes d'étourderie lorsque vous travaillez à un projet ennuyeux ou difficile ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à vous concentrer lorsque vous faites un travail ennuyeux ou répétitif ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à vous concentrer sur les propos de votre interlocuteur, même s'il s'adresse directement à vous ?", "À la maison ou au travail, à quelle fréquence vous arrive-t-il d'égarer des choses ou d'avoir des difficultés à les retrouver ?", "À quelle fréquence vous arrive-t-il d'être distrait par l'activité ou le bruit autour de vous ?", "À quelle fréquence vous arrive-t-il de quitter votre siège pendant des réunions ou d'autres situations où vous devriez rester assis ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à vous tenir tranquille ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à vous détendre et à vous reposer dans vos temps libres ?", "À quelle fréquence vous arrive-t-il de parler de façon excessive à l'occasion de rencontres sociales ?", "Pendant une conversation, à quelle fréquence vous arrive-t-il de terminer les phrases de vos interlocuteurs avant que ces derniers aient le temps de les finir ?", "À quelle fréquence vous arrive-t-il d'avoir des difficultés à attendre votre tour lorsque vous devriez le faire ?", "À quelle fréquence vous arrive-t-il d'interrompre les gens lorsqu'ils sont occupés ?"], itemsASRS5=["À quelle fréquence avez-vous des difficultés à vous concentrer sur ce que les gens vous disent, même lorsqu'ils vous parlent directement ?", "À quelle fréquence vous levez-vous pendant des réunions ou d'autres situations dans lesquelles vous êtes censé rester assis ?", "À quelle fréquence avez-vous des difficultés à vous détendre et à vous relaxer pendant votre temps libre ?", "À quelle fréquence vous surprenez-vous terminant les phrases des autres dans une discussion avant qu'ils aient pu le faire eux-mêmes ?", "À quelle fréquence mettez-vous les choses de côté jusqu'à la dernière minute ?", "À quelle fréquence dépendez-vous des autres pour garder votre vie en ordre et s'occuper des détails ?"];
+const FREQ=['Jamais','Rarement','Parfois','Souvent','Très souvent'];
+const SEUIL_PARFOIS=[1,2,3,9,12,16,18]; // items cotés positifs dès « Parfois »
+const CRIT_I=["Manque d'attention aux détails, fautes d'étourderie","Difficulté à maintenir l'attention","Semble ne pas écouter quand on lui parle","Ne termine pas les tâches, ne suit pas les consignes","Difficulté à organiser tâches et activités","Évite les tâches qui demandent un effort mental soutenu","Perd les objets nécessaires","Facilement distrait par des stimuli extérieurs ou des pensées","Oublis dans la vie quotidienne"];
+const CRIT_H=["Remue les mains ou les pieds, se tortille","Se lève quand il faudrait rester assis","Agitation, sentiment d'impatience intérieure","Difficulté à se tenir tranquille dans les loisirs","Toujours en mouvement, comme « monté sur ressorts »","Parle trop","Répond avant la fin de la question","Difficulté à attendre son tour","Interrompt les autres, s'impose"];
+const DOM_A=['Travail et éducation','Relations et famille','Contacts sociaux','Temps libre et loisirs','Confiance en soi, image de soi'];
+const DOM_E=['Scolarité','Relations et famille','Contacts sociaux','Temps libre et loisirs','Confiance en soi, image de soi'];
+const DIFF=['Trouble dépressif','Trouble bipolaire','Troubles anxieux','Psychotraumatisme, TSPT','Addiction, consommation de substances','Troubles du sommeil','Trouble de la personnalité (notamment borderline)','Trouble du spectre de l\'autisme','Trouble des apprentissages','Cause somatique ou médicamenteuse (thyroïde, traitements...)','Haut potentiel ou contexte d\'ennui','Événements de vie, surcharge'];
+const $=id=>document.getElementById(id);
+function radios(n,labels,vals){return '<div class="choix">'+labels.map((l,i)=>`<label><input type="radio" name="${n}" value="${vals?vals[i]:i}">${l}</label>`).join('')+'</div>';}
+$('asrs').innerHTML='<h3>Partie A</h3>'+itemsASRS.map((t,i)=>(i===6?'<h3>Partie B</h3>':'')+`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('asrs_'+i,FREQ)}</div>`).join('');
+$('asrs5').innerHTML=itemsASRS5.map((t,i)=>`<div class="item"><div class="q">${i+1}. ${t}</div>${radios('a5_'+i,FREQ)}</div>`).join('');
+$('diva').innerHTML='<div class="tete">Critère</div><div class="tete">Adulte</div><div class="tete">Enfance</div><div class="sec">Inattention</div>'+
+ CRIT_I.map((t,i)=>`<div>A${i+1}. ${t}</div><div><input type="checkbox" id="dvA_i${i}"></div><div><input type="checkbox" id="dvE_i${i}"></div>`).join('')+
+ '<div class="sec">Hyperactivité et impulsivité</div>'+
+ CRIT_H.map((t,i)=>`<div>H/I${i+1}. ${t}</div><div><input type="checkbox" id="dvA_h${i}"></div><div><input type="checkbox" id="dvE_h${i}"></div>`).join('');
+$('dom_adulte').innerHTML=DOM_A.map((t,i)=>`<label><input type="checkbox" id="domA_${i}"> ${t}</label>`).join('');
+$('dom_enfance').innerHTML=DOM_E.map((t,i)=>`<label><input type="checkbox" id="domE_${i}"> ${t}</label>`).join('');
+$('diff').innerHTML=DIFF.map((t,i)=>`<label><input type="checkbox" id="diff_${i}"> ${t}</label>`).join('');
+document.querySelectorAll('.choix[data-nom]').forEach(el=>{const v=el.dataset.vals.split(',');el.outerHTML=radios(el.dataset.nom,v,v);});
+$('g_date').valueAsDate=new Date();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('actif',x===b));document.querySelectorAll('.panneau').forEach(p=>p.classList.toggle('actif',p.id==='p-'+b.dataset.p));maj();window.scrollTo(0,0);}));
+function val(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:'';}
+function num(n){const v=val(n);return v===''?null:Number(v);}
+function calc(){
+  const a=[...Array(18).keys()].map(i=>num('asrs_'+i)), a5=[...Array(6).keys()].map(i=>num('a5_'+i));
+  const dich=a.map((v,i)=>v===null?null:(v>=(SEUIL_PARFOIS.includes(i+1)?2:3)?1:0));
+  const partA=dich.slice(0,6).reduce((s,x)=>s+(x||0),0), total=dich.reduce((s,x)=>s+(x||0),0);
+  const inatt=dich.slice(0,4).concat(dich.slice(6,11)).reduce((s,x)=>s+(x||0),0), hi=dich.slice(4,6).concat(dich.slice(11)).reduce((s,x)=>s+(x||0),0);
+  const cnt=(p,k)=>[...Array(9).keys()].filter(i=>$(`dv${p}_${k}${i}`).checked).length;
+  return {mA:a.filter(x=>x===null).length,partA,total,inatt,hi,deux:partA>=4?(total>=11):null,
+    a5:a5.reduce((s,x)=>s+(x||0),0),m5:a5.filter(x=>x===null).length,
+    dv:{Ai:cnt('A','i'),Ah:cnt('A','h'),Ei:cnt('E','i'),Eh:cnt('E','h')},
+    domA:DOM_A.filter((_,i)=>$('domA_'+i).checked).length,domE:DOM_E.filter((_,i)=>$('domE_'+i).checked).length};
+}
+const txtM=m=>m?` (${m} manquant${m>1?'s':''})`:'';
+function presentation(i,h,s){const I=i>=s,H=h>=s;return I&&H?'combinée':I?'à prédominance inattentive':H?'à prédominance hyperactive-impulsive':'critères non atteints';}
+function maj(){
+  const c=calc();
+  $('s_diva').innerHTML=`<table class="synth"><thead><tr><th></th><th>Inattention</th><th>Hyperactivité-impulsivité</th><th>Lecture (seuil)</th></tr></thead><tbody>
+   <tr><td>Adulte</td><td>${c.dv.Ai} / 9</td><td>${c.dv.Ah} / 9</td><td>${presentation(c.dv.Ai,c.dv.Ah,5)} (au moins 5 sur 9)</td></tr>
+   <tr><td>Enfance</td><td>${c.dv.Ei} / 9</td><td>${c.dv.Eh} / 9</td><td>${presentation(c.dv.Ei,c.dv.Eh,6)} (au moins 6 sur 9)</td></tr></tbody></table>`;
+  const ctx=`adulte : ${c.domA} domaine(s) ; enfance : ${c.domE} domaine(s)`;
+  const rows=[
+   ['ASRS v1.1, partie A (dépistage)',`${c.partA} / 6${txtM(c.mA)}`,c.mA===18?'non renseigné':(c.partA>=4?'Positif (au moins 4)':'Négatif (moins de 4)')],
+   ['ASRS v1.1, 18 items dichotomisés',`${c.total} / 18`,c.mA===18?'non renseigné':`${c.total>=9?'Positif (au moins 9)':'Négatif (moins de 9)'} ; inattention ${c.inatt}/9, hyperactivité-impulsivité ${c.hi}/9`],
+   ['ASRS v1.1, méthode en 2 temps','',c.mA===18?'non renseigné':(c.partA<4?'Partie A négative : non applicable':(c.total>=11?'TDAH très probable (total au-dessus de 10)':'Total de 10 ou moins'))],
+   ['ASRS-5',`${c.a5} / 24${txtM(c.m5)}`,c.m5===6?'non renseigné':(c.a5>=13?'Au-dessus du seuil de 13':'Sous le seuil de 13')],
+   ['DIVA-5, adulte',`I ${c.dv.Ai}/9 · HI ${c.dv.Ah}/9`,'Présentation '+presentation(c.dv.Ai,c.dv.Ah,5)],
+   ['DIVA-5, enfance',`I ${c.dv.Ei}/9 · HI ${c.dv.Eh}/9`,'Présentation '+presentation(c.dv.Ei,c.dv.Eh,6)+` ; début avant 12 ans : ${val('dv_debut')||'?'}`],
+   ['Retentissement',ctx,(c.domA>=2?'Au moins deux contextes à l\'âge adulte':'Moins de deux contextes à l\'âge adulte')],
+   ['Diagnostics différentiels',DIFF.filter((_,i)=>$('diff_'+i).checked).length+' repéré(s)',DIFF.filter((_,i)=>$('diff_'+i).checked).join(', ')||'aucun coché'],
+   ['Conclusion',val('c_conclusion')||'non renseignée','']];
+  $('synth').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+document.addEventListener('change',maj);document.addEventListener('input',maj);
+let modifie=false;document.addEventListener('change',()=>{modifie=true;});
+window.addEventListener('beforeunload',e=>{if(modifie){e.preventDefault();e.returnValue='';}});
+function itemsPatient(){const c=calc(),p={};for(let i=0;i<18;i++)p['asrs_'+(i+1)]=val('asrs_'+i);for(let i=0;i<6;i++)p['asrs5_'+(i+1)]=val('a5_'+i);
+  Object.assign(p,{asrs_partA:c.partA,asrs_total_dich:c.total,asrs_inatt:c.inatt,asrs_hi:c.hi,asrs_manquants:c.mA,asrs5_score:c.a5,asrs5_manquants:c.m5});return p;}
+function genId(){const ini=($('g_initiales').value||'').toUpperCase().replace(/[^A-Z]/g,'');const d=$('g_ddn').value||'';let x='';if(d){const [a,m,j]=d.split('-');x=`${j}${m}${a.slice(2)}`;}return `${ini}${x}`||'—';}
+function payload(){const c=calc(),p=itemsPatient();
+  Object.assign(p,{outil:OUTIL,horodatage:new Date().toISOString(),version:VERSION,identifiant:genId(),code:($('g_code').value||'').trim().toUpperCase(),temps:$('g_temps').value,date_passation:$('g_date').value,
+   asrs_deux_temps:c.partA<4?'non applicable':(c.total>=11?'positif':'négatif'),diva_adulte_I:c.dv.Ai,diva_adulte_HI:c.dv.Ah,diva_enfance_I:c.dv.Ei,diva_enfance_HI:c.dv.Eh,
+   diva_presentation_adulte:presentation(c.dv.Ai,c.dv.Ah,5),diva_presentation_enfance:presentation(c.dv.Ei,c.dv.Eh,6),dv_debut:val('dv_debut'),dv_age:$('dv_age').value,c_conclusion:val('c_conclusion')});
+  for(let i=0;i<9;i++){p['dvA_A'+(i+1)]=$('dvA_i'+i).checked?'oui':'';p['dvE_A'+(i+1)]=$('dvE_i'+i).checked?'oui':'';p['dvA_H'+(i+1)]=$('dvA_h'+i).checked?'oui':'';p['dvE_H'+(i+1)]=$('dvE_h'+i).checked?'oui':'';}
+  DOM_A.forEach((t,i)=>p['ret_adulte_'+(i+1)]=$('domA_'+i).checked?'oui':''); DOM_E.forEach((t,i)=>p['ret_enfance_'+(i+1)]=$('domE_'+i).checked?'oui':'');
+  DIFF.forEach((t,i)=>p['diff_'+(i+1)]=$('diff_'+i).checked?'oui':'');
+  ['c_accord','src_parent','src_conjoint','src_bulletins'].forEach(k=>p[k]=$(k).checked?'oui':'');
+  ['c_motif','c_plainte','c_diff_notes','c_observations','c_orientation'].forEach(k=>p[k]=$(k).value);return p;}
+function etat(t,c){$('etat').textContent=t;$('etat').style.color=c||'inherit';}
+$('btn-envoyer').addEventListener('click',()=>{if(!$('g_initiales').value){etat('Renseignez au moins les initiales avant l\'envoi.','#B42318');return;}etat('Envoi en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())}).then(r=>r.json()).then(d=>{if(d.status==='ok'){etat('Données envoyées dans le Google Sheet.','#1E7B4A');modifie=false;}else throw 0;}).catch(()=>etat('Échec de l\'envoi. Téléchargez la copie JSON pour ne rien perdre.','#B42318'));});
+$('btn-json').addEventListener('click',()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=`FOCAL_${p.identifiant}_${p.temps}_${p.date_passation}.json`;a.click();modifie=false;});
+const MODE_PATIENT=new URLSearchParams(location.search).get('mode')==='patient';
+if(MODE_PATIENT){$('bloc-ident').style.display='none';$('bloc-distance').style.display='none';$('bloc-patient').style.display='grid';document.querySelector('.tabs').style.display='none';document.querySelectorAll('.ecran-seance').forEach(e=>e.style.display='none');document.querySelectorAll('.ecran-distance').forEach(e=>e.style.display='block');$('p-patient').style.borderRadius='8px';}
+function etatP(t,c){$('etat-patient').textContent=t;$('etat-patient').style.color=c||'inherit';}
+$('btn-envoyer-patient').addEventListener('click',()=>{const ini=($('p_ini').value||'').toUpperCase().replace(/[^A-Z]/g,''),an=String($('p_annee').value||'').trim();
+ if(ini.length<2||!/^(19|20)\d\d$/.test(an)){etatP('Merci d\'indiquer vos initiales et votre année de naissance (4 chiffres).','#B42318');return;}
+ const p=itemsPatient();const m=p.asrs_manquants+p.asrs5_manquants;if(m>0&&!confirm(`${m} question(s) sans réponse. Envoyer quand même ?`))return;
+ Object.assign(p,{type:'patient',outil:OUTIL,code:ini+an,horodatage:new Date().toISOString(),version:VERSION});etatP('Envoi en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).then(r=>r.json()).then(d=>{if(d.status==='ok'){etatP('Merci, vos réponses ont bien été envoyées à votre psychologue. Vous pouvez fermer cette page.','#1E7B4A');modifie=false;$('btn-envoyer-patient').disabled=true;}else throw 0;}).catch(()=>etatP('L\'envoi n\'a pas fonctionné. Vérifiez votre connexion et réessayez, ou prévenez votre psychologue.','#B42318'));});
+function etatR(t,c){$('etat-recup').textContent=t;$('etat-recup').style.color=c||'inherit';}
+function cocher(n,v){if(v===''||v===null||v===undefined)return;const el=document.querySelector(`input[name="${n}"][value="${v}"]`);if(el)el.checked=true;}
+$('btn-recuperer').addEventListener('click',()=>{const code=($('g_code').value||'').trim().toUpperCase(),cle=$('g_cle').value;if(!code||!cle){etatR('Saisissez le code et votre clé.','#B42318');return;}etatR('Recherche en cours…');
+ fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',outil:OUTIL,code,cle})}).then(r=>r.json()).then(d=>{
+  if(d.status!=='ok'){etatR(d.message||'Échec de la récupération.','#B42318');return;}const x=d.donnees;
+  if(x.outil&&x.outil!==OUTIL){etatR(`Ce code correspond à une passation ${x.outil}, pas FOCAL.`,'#B42318');return;}
+  for(let i=0;i<18;i++)cocher('asrs_'+i,String(x['asrs_'+(i+1)]));for(let i=0;i<6;i++)cocher('a5_'+i,String(x['asrs5_'+(i+1)]));
+  etatR(`Réponses du patient chargées (envoyées le ${x.horodatage?new Date(x.horodatage).toLocaleString('fr-FR'):'?'}).`,'#1E7B4A');maj();}).catch(()=>etatR('Échec de la connexion au Google Sheet.','#B42318'));});
+maj();
+</script>
+</body>
+</html>

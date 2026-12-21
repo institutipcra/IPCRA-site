@@ -217,8 +217,8 @@ button.b{padding:11px 18px;border-radius:8px;border:none;font:inherit;font-weigh
 
 <script>
 // ---------- Configuration ----------
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeIlKWTDlLVczTKz0R-bZTJyQuC7EFBeR2vc1wx2leiFVWBo_GVxacN1VD5al1Z4gG/exec';
-const VERSION = 'ECLAIRE v1.3';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBAuFUlpc1FhfbejNQMGGecRRoHyEPrUcls60V-E2q8on0RaBs-d2Tw9SnBDjKMNuC/exec';
+const VERSION = 'ECLAIRE v1.4';
 
 // ---------- Contenus ----------
 const FREQ4 = ['Jamais','Plusieurs jours','Plus de la moitié du temps','Presque tous les jours'];
@@ -512,7 +512,7 @@ $('btn-recuperer').addEventListener('click',()=>{
   const code=($('g_code').value||'').trim().toUpperCase(), cle=$('g_cle').value;
   if(!code||!cle){ etatR('Saisissez le code de passation et votre clé.','#B42318'); return; }
   etatR('Recherche en cours…');
-  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',code,cle})})
+  fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recuperer',outil:'ECLAIRE',code,cle})})
    .then(r=>r.json()).then(d=>{
      if(d.status!=='ok'){ etatR(d.message||'Échec de la récupération.','#B42318'); return; }
      const x=d.donnees;
